@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>75% 机械键盘 · 交互式 3D 剖面与流线讲解台 (MiniMax 版)</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./lib/three.module.js",
+    "three/addons/": "./lib/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #EAEBEF;
+    --panel: rgba(252, 252, 254, 0.90);
+    --border: rgba(30, 35, 45, 0.13);
+    --text: #1B1E24;
+    --sub: #5E6573;
+    --accent: #E86A33;
+    --blue: #0EA5E9;
+    --orange: #F97316;
+    --chip: rgba(27, 30, 36, 0.06);
+    --shadow: 0 12px 34px rgba(20, 24, 34, 0.11);
+  }
+  body.dark {
+    --bg: #13161B;
+    --panel: rgba(22, 26, 33, 0.88);
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #F1F4F8;
+    --sub: #9AA3B2;
+    --chip: rgba(255, 255, 255, 0.08);
+    --shadow: 0 16px 42px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); user-select: none;
+  }
+  #canvas-wrap {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at 50% 42%, #F6F7FA 0%, #D9DCE3 100%);
+  }
+  body.dark #canvas-wrap {
+    background: radial-gradient(circle at 50% 40%, #232833 0%, #0F1217 100%);
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .panel {
+    position: fixed; top: 12px; bottom: 64px;
+    background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 13px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; overflow: hidden; z-index: 24;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+  #panel-left  { left: 12px; width: 236px; }
+  #panel-right { right: 12px; width: 272px; }
+  #panel-left.collapsed  { transform: translateX(calc(-100% - 28px)); opacity: 0; pointer-events: none; }
+  #panel-right.collapsed { transform: translateX(calc(100% + 28px)); opacity: 0; pointer-events: none; }
+
+  .drawer-fab {
+    position: fixed; top: 12px; z-index: 26;
+    background: var(--panel); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 99px; box-shadow: var(--shadow);
+    color: var(--text); font-size: 11.5px; font-weight: 700;
+    padding: 6px 12px; cursor: pointer; display: none; align-items: center; gap: 5px;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+  .drawer-fab:hover { border-color: var(--accent); transform: translateY(-1px); }
+  #fab-left  { left: 12px; }
+  #fab-right { right: 12px; }
+  .drawer-fab.show { display: inline-flex; }
+
+  #top-bar {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px; z-index: 22;
+    max-width: calc(100vw - 240px);
+  }
+  .stop-stepper {
+    display: inline-flex; align-items: center; gap: 2px;
+    background: var(--panel); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 99px; box-shadow: var(--shadow);
+    padding: 3px 5px;
+  }
+  .step-btn {
+    border: none; background: transparent; color: var(--text);
+    width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+    font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .step-btn:hover { background: var(--chip); color: var(--accent); }
+  #step-label {
+    font-size: 11.5px; font-weight: 700; padding: 0 6px; white-space: nowrap;
+    cursor: pointer; color: var(--text);
+  }
+  #hover-toast {
+    background: var(--panel); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 99px;
+    padding: 5px 12px; font-size: 11px; font-weight: 600; color: var(--sub);
+    box-shadow: var(--shadow); pointer-events: none; max-width: 24vw;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #hover-toast b { color: var(--text); }
+  #btn-immersive {
+    background: var(--panel); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 99px; box-shadow: var(--shadow);
+    color: var(--text); font-size: 11.5px; font-weight: 700;
+    padding: 5px 11px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  #btn-immersive:hover { border-color: var(--accent); }
+  #btn-immersive.on { background: var(--accent); color: #FFF; border-color: transparent; }
+  @media (max-width: 960px) {
+    #hover-toast { display: none; }
+    .tl-marks { display: none; }
+  }
+
+  .panel-header {
+    padding: 10px 12px 9px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 3px; background: var(--accent); display: inline-block; }
+  .sub { font-size: 10.5px; color: var(--sub); margin-top: 2px; }
+  .panel-body { flex: 1; overflow-y: auto; padding: 9px 11px 12px; scrollbar-width: thin; }
+
+  .sec {
+    font-size: 10.5px; font-weight: 700; color: var(--sub); letter-spacing: 0.4px;
+    margin: 9px 0 6px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .sec:first-child { margin-top: 0; }
+
+  /* 10 Stops Grid */
+  .stops-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-bottom: 7px; }
+  button.stop-btn {
+    border: 1px solid var(--border); background: var(--chip); color: var(--text);
+    border-radius: 7px; padding: 5px 6px; text-align: left;
+    font-size: 11px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 4px; transition: all 0.14s;
+    white-space: nowrap; overflow: hidden;
+  }
+  button.stop-btn > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+  button.stop-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  button.stop-btn.active { background: #1B1E24; color: #FFFFFF; border-color: transparent; }
+  body.dark button.stop-btn.active { background: var(--accent); color: #FFFFFF; }
+  .stop-num {
+    font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+    background: rgba(232, 106, 51, 0.18); color: var(--accent);
+  }
+  button.stop-btn.active .stop-num { background: rgba(255,255,255,0.22); color: #FFF; }
+
+  /* Sliders & Toggles */
+  .card-box {
+    background: var(--chip); border-radius: 10px; padding: 9px 10px; margin-bottom: 8px;
+    border: 1px solid transparent;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; margin-bottom: 6px; white-space: nowrap; }
+  .pill-val {
+    font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0;
+    padding: 1px 6px; border-radius: 5px; background: rgba(14,165,233,0.16); color: var(--blue);
+  }
+  input[type="range"] {
+    -webkit-appearance: none; width: 100%; height: 5px; border-radius: 99px;
+    background: rgba(100,110,128,0.28); outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #FFF; box-shadow: 0 2px 5px rgba(0,0,0,0.28);
+    cursor: pointer;
+  }
+  .toggle-list { display: flex; flex-direction: column; gap: 5px; }
+  .toggle-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11.8px; padding: 6px 9px; border-radius: 8px; background: var(--chip); cursor: pointer;
+  }
+  .toggle-row input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+
+  /* Right Inspector */
+  .stop-note-box {
+    background: rgba(14, 165, 233, 0.09); border-left: 3px solid var(--blue);
+    border-radius: 8px; padding: 8px 10px; font-size: 11.8px; line-height: 1.55; margin-bottom: 10px;
+  }
+  .stop-note-title { font-weight: 800; color: var(--blue); margin-bottom: 3px; font-size: 12px; }
+
+  .hb-card {
+    background: var(--chip); border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px; margin-bottom: 10px;
+  }
+  .hb-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .hb-name { font-size: 14.5px; font-weight: 800; }
+  .hb-badge {
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    background: var(--accent); color: #FFF; white-space: nowrap;
+  }
+  .hb-en { font-size: 11px; color: var(--sub); font-family: ui-monospace, Menlo, monospace; margin-bottom: 8px; }
+  .hb-kv { font-size: 11.5px; line-height: 1.52; margin-bottom: 5px; }
+  .hb-kv b { color: var(--text); }
+  .hb-kv span { color: var(--sub); }
+  .hb-note {
+    margin-top: 7px; padding: 6px 8px; border-radius: 6px;
+    background: rgba(249, 115, 22, 0.11); border-left: 3px solid var(--orange);
+    font-size: 11.3px; line-height: 1.48;
+  }
+
+  /* Collections Tree */
+  .col-tree { display: flex; flex-direction: column; gap: 4px; }
+  .col-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 8px; border-radius: 7px; background: var(--chip);
+    font-size: 11.8px; font-weight: 600; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .col-row:hover { border-color: var(--accent); }
+  .col-row.dim { opacity: 0.4; }
+  .col-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini-btn {
+    border: none; background: rgba(120,130,145,0.2); color: var(--text);
+    border-radius: 5px; padding: 2px 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  }
+  .mini-btn:hover { background: var(--accent); color: #FFF; }
+  .mini-btn.on { background: var(--accent); color: #FFF; }
+
+  /* Bottom Timeline Bar */
+  #timeline-bar {
+    position: fixed; left: 12px; right: 12px; bottom: 10px; height: 46px;
+    background: var(--panel); backdrop-filter: blur(18px);
+    border: 1px solid var(--border); border-radius: 11px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 10px; padding: 0 12px; z-index: 25;
+  }
+  #btn-play {
+    border: none; background: var(--accent); color: #FFF;
+    border-radius: 7px; padding: 6px 12px; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  #btn-play:hover { filter: brightness(1.08); }
+  .tl-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .tl-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--sub); font-weight: 600; }
+  .tl-chapter { color: var(--text); font-weight: 700; }
+  .tl-marks { display: flex; gap: 6px; }
+  .tl-mark {
+    border: 1px solid var(--border); background: var(--chip); color: var(--text);
+    border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+  }
+  .tl-mark:hover { border-color: var(--accent); }
+
+  /* 3D Projected Stop Callouts */
+  #pins-layer { position: fixed; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
+  .pin {
+    position: absolute; transform: translate(-50%, -50%);
+    pointer-events: auto; cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    padding: 2px 8px 2px 3px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.93); color: #1B1E24;
+    border: 1px solid rgba(27, 30, 36, 0.25);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.13);
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+    transition: transform 0.12s;
+  }
+  .pin:hover { transform: translate(-50%, -50%) scale(1.1); background: #1B1E24; color: #FFF; z-index: 16; }
+  .pin-n {
+    width: 17px; height: 17px; border-radius: 50%;
+    background: var(--accent); color: #FFF; font-size: 10px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  #loader {
+    position: fixed; inset: 0; z-index: 100; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    transition: opacity 0.35s;
+  }
+  .spin {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 3.5px solid rgba(232,106,51,0.22); border-top-color: var(--accent);
+    animation: sp 0.8s linear infinite;
+  }
+  @keyframes sp { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="spin"></div>
+  <div style="font-size:15px;font-weight:700;">正在加载 MiniMax 75% 机械键盘（415 零件 + 600 帧动画）...</div>
+  <div id="load-pct" style="font-size:12px;color:#5E6573;">0%</div>
+</div>
+
+<div id="canvas-wrap"></div>
+<div id="pins-layer"></div>
+
+<button class="drawer-fab show" id="fab-left">🎛 控制台</button>
+<button class="drawer-fab show" id="fab-right">📖 手册 &amp; 图层</button>
+
+<div id="top-bar">
+  <div class="stop-stepper" title="切换 10 站学习路线">
+    <button class="step-btn" id="btn-prev-stop" title="上一站">◀</button>
+    <span id="step-label">10 剖面与流线</span>
+    <button class="step-btn" id="btn-next-stop" title="下一站">▶</button>
+  </div>
+  <div id="hover-toast">指向：<b id="hover-name">点击任意 3D 零件看手册</b></div>
+  <button id="btn-immersive" title="快捷键 H">⛶ 纯净画布</button>
+</div>
+
+<!-- LEFT PANEL: 10 STOPS + LIVE CUTAWAY + FLOWLINES (Collapsed by default for 100% open 3D canvas!) -->
+<aside class="panel collapsed" id="panel-left">
+  <div class="panel-header">
+    <div>
+      <div class="title"><span class="dot"></span>75% 键盘讲解台</div>
+      <div class="sub">415 零件 · 实时剖切 · 双流线</div>
+    </div>
+    <button class="mini-btn" id="btn-hide-left" title="收起左侧面板">◀</button>
+  </div>
+  <div class="panel-body">
+    <div class="sec"><span>10 站学习路线（点击直达）</span><button class="mini-btn" id="btn-reset-all">复位</button></div>
+    <div class="stops-grid" id="stops-grid"></div>
+
+    <div class="sec"><span>🔪 实时 GPU 剖切面（60fps 横扫）</span></div>
+    <div class="card-box">
+      <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:7px;cursor:pointer;">
+        <span>开启自由剖切控制</span>
+        <input type="checkbox" id="chk-cut-manual" style="width:15px;height:15px;accent-color:#0EA5E9;" />
+      </label>
+      <div class="card-head"><span>剖切深度（前→后）</span><span class="pill-val" id="val-cut">74.8 mm</span></div>
+      <input type="range" id="sl-cut" min="-10" max="145" step="0.5" value="74.8" />
+      <div style="display:flex;justify-content:space-between;margin-top:6px;gap:5px;">
+        <button class="mini-btn" id="btn-cut-qwerty" style="flex:1;padding:4px;">QWERTY行 (74.8mm)</button>
+        <button class="mini-btn" id="btn-cut-off" style="padding:4px 8px;">关闭剖切</button>
+      </div>
+    </div>
+
+    <div class="sec"><span>⚡ 信号与供电发光流线</span></div>
+    <div class="toggle-list" style="margin-bottom:7px;">
+      <label class="toggle-row"><span>🔵 蓝信号 (键→主控→C口)</span><input type="checkbox" id="chk-flow-sig" checked /></label>
+      <label class="toggle-row"><span>🟠 橙供电 (电池→灯珠)</span><input type="checkbox" id="chk-flow-pwr" checked /></label>
+    </div>
+
+    <div class="sec"><span>👁️ 观察辅助</span></div>
+    <div class="toggle-list">
+      <label class="toggle-row"><span>🏷️ 3D 站点编号图例</span><input type="checkbox" id="chk-pins" checked /></label>
+      <label class="toggle-row"><span>🔍 铝壳 X-Ray 半透明</span><input type="checkbox" id="chk-xray" /></label>
+      <label class="toggle-row"><span>🌙 暗调金属棚拍</span><input type="checkbox" id="chk-dark" /></label>
+    </div>
+  </div>
+</aside>
+
+<!-- RIGHT PANEL: STOP GUIDE + HANDBOOK INSPECTOR + LAYER TREE (Collapsed by default for wide 3D view!) -->
+<aside class="panel collapsed" id="panel-right">
+  <div class="panel-header">
+    <div class="title">《零件手册》&amp; 图层</div>
+    <div style="display:flex;gap:5px;">
+      <button class="mini-btn" id="btn-show-all">全显</button>
+      <button class="mini-btn" id="btn-hide-right" title="收起右侧面板">✕</button>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="stop-note-box">
+      <div class="stop-note-title" id="stop-note-title">10 剖面与流线（第 510 帧）</div>
+      <div id="stop-note-text">正在加载站点讲解...</div>
+    </div>
+
+    <div class="hb-card">
+      <div class="hb-top">
+        <div class="hb-name" id="hb-cn">点击 3D 零件查参数</div>
+        <span class="hb-badge" id="hb-std">零件手册</span>
+      </div>
+      <div class="hb-en" id="hb-en">415 Objects · Full DIY BOM &amp; Tolerances</div>
+      <div class="hb-kv"><b>材料：</b><span id="hb-mat">—</span></div>
+      <div class="hb-kv"><b>规格：</b><span id="hb-spec">—</span></div>
+      <div class="hb-kv"><b>作用：</b><span id="hb-role">—</span></div>
+      <div class="hb-kv"><b>配合：</b><span id="hb-mates">—</span></div>
+      <div class="hb-note" id="hb-notes">左键 360° 旋转、滚轮缩放、右键平移、双击任意零件镜头聚焦，拖动下方时间轴可看完整 600 帧拆解与实时剖切！</div>
+    </div>
+
+    <div class="sec"><span>9 大部件集合（Solo 孤立 / 显隐）</span></div>
+    <div class="col-tree" id="col-tree"></div>
+  </div>
+</aside>
+
+<!-- BOTTOM 600-FRAME TIMELINE BAR -->
+<div id="timeline-bar">
+  <button id="btn-play">▶ 播放 20s 动画</button>
+  <div class="tl-wrap">
+    <div class="tl-top">
+      <span class="tl-chapter" id="tl-chapter">阶段：剖切与双流线（帧 421–541）</span>
+      <span>帧 <b id="tl-frame-num">510</b> / 600 · <span id="tl-sec">17.0s</span></span>
+    </div>
+    <input type="range" id="sl-frame" min="1" max="600" step="1" value="510" />
+  </div>
+  <div class="tl-marks">
+    <button class="tl-mark" data-f="1">1 整机</button>
+    <button class="tl-mark" data-f="271">271 拆盖</button>
+    <button class="tl-mark" data-f="421">421 爆炸</button>
+    <button class="tl-mark" data-f="510">510 剖切流线</button>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const MM = 0.001;
+
+// ---------------------------------------------------------------------------
+// Three.js Renderer (with Real-Time GPU Local Clipping Enabled!)
+// ---------------------------------------------------------------------------
+const wrap = document.getElementById('canvas-wrap');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.04;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+wrap.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.78;
+
+const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.004, 25);
+camera.position.set(-0.55, 0.56, 0.76);
+
+function updateCameraProjection() {
+  const w = window.innerWidth, h = window.innerHeight;
+  const aspect = w / Math.max(h, 1);
+  // Keep horizontal framing generous on narrow / split-pane windows so the full keyboard never clips!
+  const refAspect = 1.42;
+  const baseHalfTan = Math.tan(THREE.MathUtils.degToRad(34 * 0.5));
+  const targetFov = aspect < refAspect
+    ? THREE.MathUtils.radToDeg(2 * Math.atan(baseHalfTan * refAspect / Math.max(aspect, 0.62)))
+    : 34;
+  camera.fov = Math.min(56, Math.max(34, targetFov));
+  camera.aspect = aspect;
+
+  const pL = document.getElementById('panel-left');
+  const pR = document.getElementById('panel-right');
+  const lW = (pL && !pL.classList.contains('collapsed') && w >= 980) ? 248 : 0;
+  const rW = (pR && !pR.classList.contains('collapsed') && w >= 980) ? 284 : 0;
+  const shiftX = (lW - rW) * 0.5;
+  if (Math.abs(shiftX) > 1) {
+    camera.setViewOffset(w, h, -shiftX, 0, w, h);
+  } else {
+    camera.clearViewOffset();
+  }
+  camera.updateProjectionMatrix();
+}
+updateCameraProjection();
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.minDistance = 0.05;
+controls.maxDistance = 2.4;
+controls.target.set(0, 0.08, 0);
+controls.update();
+
+// Crisp 3-point lighting matching MiniMax light studio
+scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xA8AEBC, 0.58));
+const keyLight = new THREE.DirectionalLight(0xFFFDF8, 1.85);
+keyLight.position.set(-0.7, 1.25, 0.9);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+const sb = 0.42;
+keyLight.shadow.camera.left = -sb; keyLight.shadow.camera.right = sb;
+keyLight.shadow.camera.top = sb; keyLight.shadow.camera.bottom = -sb;
+keyLight.shadow.bias = -0.0004;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0xE8F2FF, 1.05);
+rimLight.position.set(0.85, 0.75, -0.70);
+scene.add(rimLight);
+
+const fillLight = new THREE.DirectionalLight(0xFFF4E6, 0.55);
+fillLight.position.set(0.80, 0.30, 0.75);
+scene.add(fillLight);
+
+const floorShadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(3.0, 3.0),
+  new THREE.ShadowMaterial({ opacity: 0.13 })
+);
+floorShadow.rotation.x = -Math.PI / 2;
+floorShadow.position.y = -0.001;
+floorShadow.receiveShadow = true;
+scene.add(floorShadow);
+
+// Real-Time GPU Clipping Plane & Subtle Translucent Cut-Plane Visual Guide
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100);
+const cutFrameGeo = new THREE.PlaneGeometry(0.36, 0.30);
+const cutFrameMat = new THREE.MeshBasicMaterial({
+  color: 0x0EA5E9, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false
+});
+const cutFrameMesh = new THREE.Mesh(cutFrameGeo, cutFrameMat);
+const cutEdges = new THREE.LineSegments(
+  new THREE.EdgesGeometry(cutFrameGeo),
+  new THREE.LineBasicMaterial({ color: 0x0EA5E9, transparent: true, opacity: 0.55 })
+);
+cutFrameMesh.add(cutEdges);
+cutFrameMesh.visible = false;
+scene.add(cutFrameMesh);
+
+// ---------------------------------------------------------------------------
+// Custom Animated Glowing Pulse ShaderMaterial for Blue Signal & Orange Power Flows!
+// ---------------------------------------------------------------------------
+function makeFlowMaterial(hexCore, hexPulse, speed) {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uSpeed: { value: speed },
+      uCore: { value: new THREE.Color(hexCore) },
+      uPulse: { value: new THREE.Color(hexPulse) },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uSpeed;
+      uniform vec3 uCore;
+      uniform vec3 uPulse;
+      varying vec2 vUv;
+      void main() {
+        // Flowing bright energy beads along curve UV.x (or UV.y fallback)
+        float coord = vUv.x * 8.0 - uTime * uSpeed;
+        float wave = pow(0.5 + 0.5 * sin(coord * 6.28318), 4.0);
+        vec3 col = mix(uCore * 0.85, uPulse * 1.45, wave);
+        float alpha = 0.72 + 0.28 * wave;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+}
+const matFlowSignal = makeFlowMaterial(0x0EA5E9, 0xA5F3FC, 0.85);
+const matFlowPower  = makeFlowMaterial(0xF97316, 0xFDE68A, 0.75);
+
+// ---------------------------------------------------------------------------
+// Global State & Scene Registries
+// ---------------------------------------------------------------------------
+let DATA = null;
+let rootModel = null;
+let mixer = null;
+let clipAction = null;
+let kbRoot = null, kbTilt = null, sectionPlaneObj = null, pcbMainObj = null;
+let flowSigObj = null, flowPwrObj = null;
+
+const objByName = new Map();
+const meshList = [];
+const meshOwnerName = new Map(); // Maps GLTF split primitive mesh (e.g. KEY_R2_C06_Y_1) -> Blender object name (KEY_R2_C06_Y)
+const sliceableMats = new Set();
+const origMatCache = new Map();
+let activeStop = null;
+let camFlight = null;
+let highlightedMeshes = [];
+
+const state = {
+  frame: 510,
+  playing: false,
+  cutManual: false,
+  cutMm: 74.8,
+  showFlowSig: true,
+  showFlowPwr: true,
+  showPins: true,
+  xrayCase: false,
+  soloCol: null,
+  hiddenCols: new Set(),
+  stopShowFilter: null, // null or array of prefixes from active Stop
+  stopDeltas: {},
+};
+
+function kindOf(name) {
+  if (!DATA) return null;
+  const kinds = DATA.kinds;
+  if (kinds[name]) return name;
+  let best = null;
+  for (const k of Object.keys(kinds)) {
+    if (name.startsWith(k) && (!best || k.length > best.length)) best = k;
+  }
+  return best;
+}
+
+function flyTo(posArr, tgtArr, dur = 680) {
+  camFlight = {
+    t0: performance.now(), dur,
+    p0: camera.position.clone(), p1: new THREE.Vector3(...posArr),
+    g0: controls.target.clone(), g1: new THREE.Vector3(...tgtArr),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Load minimax_data.json + keyboard_75_explainer.glb
+// ---------------------------------------------------------------------------
+Promise.all([
+  fetch('./minimax_data.json').then(r => r.json()),
+  new Promise((resolve, reject) => {
+    new GLTFLoader().load(
+      './keyboard_75_explainer.glb',
+      resolve,
+      (xhr) => {
+        if (xhr.total > 0) document.getElementById('load-pct').textContent = Math.round((xhr.loaded / xhr.total) * 100) + '%';
+      },
+      reject
+    );
+  }),
+]).then(([data, gltf]) => {
+  DATA = data;
+  rootModel = gltf.scene;
+  scene.add(rootModel);
+
+  const knownObjNames = new Set();
+  DATA.collections.forEach(c => c.objs.forEach(n => knownObjNames.add(n)));
+
+  // Index nodes & upgrade materials for WebGL realism + GPU clipping!
+  rootModel.traverse(o => {
+    if (o.name) objByName.set(o.name, o);
+    if (o.isMesh) {
+      meshList.push(o);
+      // Resolve canonical Blender object name (handles multi-material GLTF split primitives like KEY_R2_C06_Y_1!)
+      let owner = o.name;
+      if (!knownObjNames.has(owner)) {
+        let p = o.parent;
+        while (p && p !== rootModel) {
+          if (knownObjNames.has(p.name)) { owner = p.name; break; }
+          p = p.parent;
+        }
+      }
+      meshOwnerName.set(o, owner);
+      o.castShadow = true;
+      o.receiveShadow = true;
+
+      if (owner === 'FLOW_Signal_Key_PCB_USBC') {
+        flowSigObj = objByName.get(owner) || o;
+        o.material = matFlowSignal;
+        o.castShadow = false;
+        return;
+      }
+      if (owner === 'FLOW_Power_Battery_PCB_LED') {
+        flowPwrObj = objByName.get(owner) || o;
+        o.material = matFlowPower;
+        o.castShadow = false;
+        return;
+      }
+
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach(m => {
+        if (!m) return;
+        // Fix translucent smoke switch top (avoid WebGL transmission blackening)
+        if (m.name && m.name.includes('PC_Smoke')) {
+          if ('transmission' in m) m.transmission = 0;
+          m.transparent = true;
+          m.opacity = 0.62;
+          m.roughness = 0.24;
+        }
+        if (m.metalness > 0.7) m.envMapIntensity = 1.25;
+        m.side = THREE.DoubleSide; // Shows solid interior cross-section walls when sliced!
+        m.clipShadows = true;
+        sliceableMats.add(m);
+        if (!origMatCache.has(m)) {
+          origMatCache.set(m, {
+            transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite,
+            emissive: m.emissive ? m.emissive.clone() : null, emissiveIntensity: m.emissiveIntensity ?? 1,
+          });
+        }
+      });
+    }
+  });
+
+  kbRoot = objByName.get('KB_Root');
+  kbTilt = objByName.get('KB_Tilt');
+  sectionPlaneObj = objByName.get('SECTION_Plane');
+  pcbMainObj = objByName.get('PCB_Main');
+  if (sectionPlaneObj) sectionPlaneObj.visible = false; // Replace Blender helper mesh with crisp GPU clip plane!
+
+  // Bind ALL 233 per-object 600-frame animation clips simultaneously so mixer.setTime() scrubs every layer & SECTION_Plane!
+  if (gltf.animations && gltf.animations.length > 0) {
+    mixer = new THREE.AnimationMixer(rootModel);
+    gltf.animations.forEach((clip) => {
+      const act = mixer.clipAction(clip);
+      act.setLoop(THREE.LoopOnce, 1);
+      act.clampWhenFinished = true;
+      act.play();
+    });
+  }
+
+  buildStopsUI();
+  buildCollectionsUI();
+
+  // Start right on Stop 10 ("剖面与流线", Frame 510) — MiniMax's signature showcase view!
+  applyStop('10', false);
+  showHandbook('FLOW_Signal');
+
+  const ld = document.getElementById('loader');
+  ld.style.opacity = '0';
+  setTimeout(() => ld.remove(), 360);
+}).catch(err => {
+  document.getElementById('load-pct').textContent = '加载失败: ' + err.message;
+  console.error(err);
+});
+
+// ---------------------------------------------------------------------------
+// Frame Evaluation, Stop Deltas (Flip Bottom / Flip PCB!), Cutaway & Flowlines
+// ---------------------------------------------------------------------------
+function evaluateFrame(f) {
+  state.frame = Math.max(1, Math.min(600, f));
+  if (mixer) {
+    const tSec = (state.frame - 1) / (DATA ? DATA.fps : 30);
+    mixer.setTime(tSec);
+  }
+
+  // Re-apply active Stop's delta transforms (e.g. Stop 02 flips keyboard 180°; Stop 07 flips PCB 180°!)
+  if (state.stopDeltas) {
+    // Stop 02: KB_Root rot=(PI,0,0) loc=(0,0,0.06) in Blender -> in Three.js Y-up: rotX=PI, posY += 0.06!
+    if (state.stopDeltas.KB_Root && kbRoot) {
+      const d = state.stopDeltas.KB_Root;
+      if (d.rot) kbRoot.rotation.x += d.rot[0];
+      if (d.loc) kbRoot.position.y += d.loc[2];
+    }
+    // Stop 07: PCB_Main rot=(PI,0,0) loc=(0,0,0.075) in Blender -> local rotX += PI, local Y/Z offset!
+    if (state.stopDeltas.PCB_Main && pcbMainObj) {
+      const d = state.stopDeltas.PCB_Main;
+      if (d.rot) pcbMainObj.rotation.x += d.rot[0];
+      if (d.loc) pcbMainObj.position.y += d.loc[2];
+    }
+  }
+
+  rootModel.updateMatrixWorld(true);
+  updateCutawayPlane();
+  updateFlowlineVisibility();
+  updateTimelineReadout();
+}
+
+function updateCutawayPlane() {
+  if (!kbTilt) return;
+  let cutActive = false;
+  let deckCutY_mm = -10.0;
+
+  if (state.cutManual) {
+    cutActive = state.cutMm > -8.5;
+    deckCutY_mm = state.cutMm;
+  } else if (state.stopDeltas && state.stopDeltas.SECTION_Plane) {
+    // Stop 05 explicitly forces QWERTY row cut (Y_CUT = 74.775 mm) at Frame 1!
+    cutActive = true;
+    deckCutY_mm = DATA.y_cut_mm;
+  } else if (sectionPlaneObj) {
+    // Read animated SECTION_Plane position from the 600-frame timeline!
+    // In Three.js Y-up, Blender deck +Y maps to local -Z on KB_Tilt
+    const animCutMm = -sectionPlaneObj.position.z / MM;
+    if (animCutMm > 1.0) {
+      cutActive = true;
+      deckCutY_mm = animCutMm;
+    }
+  }
+
+  if (cutActive) {
+    // Compute world-space plane anchored at (0, 0, -deckCutY_mm*MM) in KB_Tilt local frame
+    // Normal points toward BACK of keyboard (local -Z in Three.js = Blender +Y) -> keeps rear half, slices front half!
+    const localPt = new THREE.Vector3(0, 0, -deckCutY_mm * MM);
+    const worldPt = localPt.applyMatrix4(kbTilt.matrixWorld);
+    const worldNorm = new THREE.Vector3(0, 0, -1).transformDirection(kbTilt.matrixWorld).normalize();
+    clipPlane.setFromNormalAndCoplanarPoint(worldNorm, worldPt);
+
+    sliceableMats.forEach(m => { m.clippingPlanes = [clipPlane]; });
+
+    // Position subtle translucent cut-plane visual border when user drags manual cutaway slider!
+    cutFrameMesh.visible = state.cutManual;
+    if (cutFrameMesh.visible) {
+      const centerWorld = new THREE.Vector3(0, 0.09, -deckCutY_mm * MM).applyMatrix4(kbTilt.matrixWorld);
+      cutFrameMesh.position.copy(centerWorld);
+      cutFrameMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), worldNorm);
+    }
+    document.getElementById('val-cut').textContent = deckCutY_mm.toFixed(1) + ' mm';
+  } else {
+    sliceableMats.forEach(m => { m.clippingPlanes = []; });
+    cutFrameMesh.visible = false;
+    document.getElementById('val-cut').textContent = '未剖切';
+  }
+}
+
+function updateFlowlineVisibility() {
+  const autoFrameOn = (state.frame >= 435 && state.frame <= 538);
+  const allowShow = autoFrameOn || (activeStop && activeStop.id === '10');
+  // Let checkboxes also force-show streamlines whenever user toggles them while exploded!
+  if (flowSigObj) flowSigObj.visible = state.showFlowSig && (allowShow || state.frame >= 400);
+  if (flowPwrObj) flowPwrObj.visible = state.showFlowPwr && (allowShow || state.frame >= 400);
+}
+
+function updateMeshVisibility() {
+  if (!DATA) return;
+  // Build allowed name set from collection solo/hidden controls
+  const colAllowed = new Set();
+  DATA.collections.forEach(c => {
+    const vis = state.soloCol ? (c.name === state.soloCol) : !state.hiddenCols.has(c.name);
+    if (vis) c.objs.forEach(n => colAllowed.add(n));
+  });
+
+  meshList.forEach(o => {
+    const owner = meshOwnerName.get(o) || o.name;
+    if (owner === 'FLOW_Signal_Key_PCB_USBC' || owner === 'FLOW_Power_Battery_PCB_LED') return;
+    let vis = colAllowed.has(owner);
+    if (vis && state.stopShowFilter && !state.soloCol) {
+      vis = state.stopShowFilter.some(pref => owner.startsWith(pref));
+    }
+    o.visible = vis;
+  });
+  updateFlowlineVisibility();
+  refreshColTreeUI();
+}
+
+function updateXRay() {
+  ['CASE_Top', 'CASE_Bottom'].forEach(n => {
+    const ob = objByName.get(n);
+    if (!ob) return;
+    ob.traverse(c => {
+      if (!c.isMesh) return;
+      const mats = Array.isArray(c.material) ? c.material : [c.material];
+      mats.forEach(m => {
+        const o = origMatCache.get(m);
+        if (!o) return;
+        if (state.xrayCase) {
+          m.transparent = true; m.opacity = 0.22; m.depthWrite = false;
+        } else {
+          m.transparent = o.transparent; m.opacity = o.opacity; m.depthWrite = o.depthWrite;
+        }
+        m.needsUpdate = true;
+      });
+    });
+  });
+}
+
+function updateTimelineReadout() {
+  const f = Math.round(state.frame);
+  document.getElementById('sl-frame').value = f;
+  document.getElementById('tl-frame-num').textContent = f;
+  document.getElementById('tl-sec').textContent = ((f - 1) / 30).toFixed(1) + 's';
+  let ch = '阶段：整机 360° 转台（帧 1–121）';
+  if (f > 541) ch = '阶段：全部零件复位（帧 541–600）';
+  else if (f > 421) ch = '阶段：剖切面扫入与蓝/橙双流线（帧 421–541）';
+  else if (f > 271) ch = '阶段：内胆沿 5° 倾斜面分层爆炸（帧 271–421）';
+  else if (f > 121) ch = '阶段：旋出螺丝、拔键帽、提上盖（帧 121–271）';
+  document.getElementById('tl-chapter').textContent = ch;
+}
+
+// ---------------------------------------------------------------------------
+// Apply Any of the 10 Official MiniMax Learning Stops!
+// ---------------------------------------------------------------------------
+function resolvePinHandbookKey(p) {
+  if (p.obj && kindOf(p.obj)) return p.obj;
+  const lbl = (p.label || '').toLowerCase();
+  const kinds = DATA.kinds;
+  // Direct Chinese/English match
+  let k = Object.keys(kinds).find(key => {
+    const cn = (kinds[key].cn || '').toLowerCase();
+    return cn && (cn === lbl || lbl.includes(cn) || cn.includes(lbl));
+  });
+  if (k) return k;
+  // Smart keyword fallbacks for explainer labels like "信号起点：P 键", "信号终点：USB-C", "供电起点：电池", "电源管理"
+  const kwMap = [
+    ['信号起点', 'FLOW_Signal'], ['信号终点', 'DB_USBC_Receptacle'], ['供电起点', 'FLOW_Power'], ['供电终点', 'PCB_LED'],
+    ['usb-c 子板', 'DB_USBC'], ['usb-c', 'DB_USBC_Receptacle'], ['子板', 'DB_USBC'], ['主控', 'U1_MCU'],
+    ['电源管理', 'U2_PMIC'], ['电池', 'BATT_Pack'], ['剖切', 'PLATE_Brass'], ['键帽', 'KEY'], ['p 键', 'KEY'],
+    ['轴', 'SW'], ['卫星', 'STAB'], ['定位板', 'PLATE_Brass'], ['pcb', 'PCB_Main'], ['外壳', 'CASE_Top'],
+  ];
+  for (const [kw, pref] of kwMap) {
+    if (lbl.includes(kw)) {
+      const hit = Object.keys(kinds).find(key => key.toLowerCase().includes(pref.toLowerCase()));
+      if (hit) return hit;
+    }
+  }
+  return Object.keys(kinds)[0];
+}
+
+let pinEls = [];
+function rebuildStopPins(stop) {
+  const host = document.getElementById('pins-layer');
+  host.innerHTML = '';
+  pinEls = [];
+  if (!stop || !stop.pins) return;
+  stop.pins.forEach((p, idx) => {
+    const el = document.createElement('div');
+    el.className = 'pin';
+    el.innerHTML = `<span class="pin-n">${idx + 1}</span><span>${p.label}</span>`;
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetKey = resolvePinHandbookKey(p);
+      if (p.obj && objByName.get(p.obj)) {
+        highlightMesh(objByName.get(p.obj));
+      } else if (targetKey && objByName.get(targetKey)) {
+        highlightMesh(objByName.get(targetKey));
+      }
+      if (targetKey) showHandbook(targetKey);
+      setRightOpen(true);
+    });
+    host.appendChild(el);
+    pinEls.push({ el, worldPos: new THREE.Vector3(...p.pos) });
+  });
+}
+
+function applyStop(stopId, animateCam = true) {
+  const st = DATA.stops.find(s => s.id === stopId);
+  if (!st) return;
+  activeStop = st;
+  state.playing = false;
+  document.getElementById('btn-play').textContent = '▶ 播放 20s 动画';
+  state.cutManual = false;
+  document.getElementById('chk-cut-manual').checked = false;
+  state.soloCol = null;
+  state.hiddenCols.clear();
+  state.stopShowFilter = st.show || null;
+  state.stopDeltas = st.deltas || {};
+
+  evaluateFrame(st.frame);
+  updateMeshVisibility();
+  rebuildStopPins(st);
+
+  document.getElementById('stop-note-title').textContent = `${st.id} ${st.title}（第 ${st.frame} 帧）`;
+  document.getElementById('stop-note-text').textContent = st.notes;
+  const stepLbl = document.getElementById('step-label');
+  if (stepLbl) stepLbl.textContent = `${st.id} ${st.title}`;
+  document.querySelectorAll('.stop-btn').forEach(b => b.classList.toggle('active', b.dataset.id === stopId));
+
+  // Scale camera distance by 0.62x for balanced spacious 3D view
+  const tgtV = new THREE.Vector3(...st.camTgt);
+  const posV = new THREE.Vector3(...st.camPos);
+  const heroPos = tgtV.clone().addScaledVector(posV.clone().sub(tgtV), 0.62);
+
+  if (animateCam) {
+    flyTo(heroPos.toArray(), st.camTgt);
+  } else {
+    camera.position.copy(heroPos);
+    controls.target.copy(tgtV);
+    controls.update();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Build UI Lists (10 Stops + 9 Collections) & Handbook Inspector
+// ---------------------------------------------------------------------------
+function buildStopsUI() {
+  const grid = document.getElementById('stops-grid');
+  grid.innerHTML = '';
+  DATA.stops.forEach(st => {
+    const btn = document.createElement('button');
+    btn.className = 'stop-btn';
+    btn.dataset.id = st.id;
+    btn.innerHTML = `<span class="stop-num">${st.id}</span><span>${st.title}</span>`;
+    btn.addEventListener('click', () => applyStop(st.id, true));
+    grid.appendChild(btn);
+  });
+}
+
+function buildCollectionsUI() {
+  const tree = document.getElementById('col-tree');
+  tree.innerHTML = '';
+  DATA.collections.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'col-row';
+    row.dataset.name = c.name;
+    row.innerHTML = `
+      <span class="col-name">${c.name} (${c.objs.length})</span>
+      <button class="mini-btn b-solo">Solo</button>
+      <button class="mini-btn b-eye">👁</button>
+    `;
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('.b-solo')) {
+        state.stopShowFilter = null;
+        state.soloCol = (state.soloCol === c.name) ? null : c.name;
+        updateMeshVisibility();
+        return;
+      }
+      if (e.target.closest('.b-eye')) {
+        state.soloCol = null;
+        state.stopShowFilter = null;
+        if (state.hiddenCols.has(c.name)) state.hiddenCols.delete(c.name);
+        else state.hiddenCols.add(c.name);
+        updateMeshVisibility();
+        return;
+      }
+      if (c.objs.length) showHandbook(c.objs[0]);
+    });
+    tree.appendChild(row);
+  });
+}
+
+function refreshColTreeUI() {
+  document.querySelectorAll('.col-row').forEach(r => {
+    const n = r.dataset.name;
+    const isDim = state.soloCol ? (n !== state.soloCol) : state.hiddenCols.has(n);
+    r.classList.toggle('dim', isDim);
+    r.querySelector('.b-solo').classList.toggle('on', state.soloCol === n);
+    r.querySelector('.b-eye').textContent = isDim ? '🚫' : '👁';
+  });
+}
+
+function showHandbook(objName) {
+  const k = kindOf(objName);
+  const info = k ? DATA.kinds[k] : null;
+  if (!info) return;
+  document.getElementById('hb-cn').textContent = `${info.cn} (${info.group})`;
+  document.getElementById('hb-std').textContent = info.std.split('：')[0];
+  document.getElementById('hb-en').textContent = `${info.en} · 物体名: ${objName}`;
+  document.getElementById('hb-mat').textContent = info.material;
+  document.getElementById('hb-spec').textContent = info.spec;
+  document.getElementById('hb-role').textContent = info.role;
+  document.getElementById('hb-mates').textContent = info.mates;
+  document.getElementById('hb-notes').textContent = `DIY 注意：${info.notes}`;
+}
+
+function clearHighlight() {
+  highlightedMeshes.forEach(m => {
+    const mats = Array.isArray(m.material) ? m.material : [m.material];
+    mats.forEach(mt => {
+      const o = origMatCache.get(mt);
+      if (o && mt.emissive && o.emissive) {
+        mt.emissive.copy(o.emissive);
+        mt.emissiveIntensity = o.emissiveIntensity;
+      }
+    });
+  });
+  highlightedMeshes = [];
+}
+
+function highlightMesh(ob) {
+  clearHighlight();
+  if (!ob || ob === flowSigObj || ob === flowPwrObj) return;
+  const seen = new Set();
+  ob.traverse(c => {
+    if (!c.isMesh) return;
+    highlightedMeshes.push(c);
+    const mats = Array.isArray(c.material) ? c.material : [c.material];
+    mats.forEach(mt => {
+      if (mt && mt.emissive && !seen.has(mt)) {
+        seen.add(mt);
+        mt.emissive.setHex(0x883512);
+        mt.emissiveIntensity = 0.45;
+      }
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 3D Raycasting (Hover & Click ANY of the 415 Parts!)
+// ---------------------------------------------------------------------------
+const raycaster = new THREE.Raycaster();
+const ptr = new THREE.Vector2();
+let downXY = { x: 0, y: 0 };
+
+function rayPick(cx, cy) {
+  if (!rootModel) return null;
+  ptr.x = (cx / window.innerWidth) * 2 - 1;
+  ptr.y = -(cy / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(ptr, camera);
+  const hits = raycaster.intersectObjects(meshList, false);
+  for (const h of hits) {
+    if (!h.object.visible) continue;
+    // Skip points sliced away by active GPU clipping plane!
+    if (h.object !== flowSigObj && h.object !== flowPwrObj) {
+      const m0 = Array.isArray(h.object.material) ? h.object.material[0] : h.object.material;
+      if (m0 && m0.clippingPlanes && m0.clippingPlanes.length > 0) {
+        if (m0.clippingPlanes[0].distanceToPoint(h.point) < -0.0005) continue;
+      }
+    }
+    return h;
+  }
+  return null;
+}
+
+renderer.domElement.addEventListener('pointerdown', e => { downXY = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('pointermove', e => {
+  const h = rayPick(e.clientX, e.clientY);
+  const lbl = document.getElementById('hover-name');
+  if (h) {
+    const owner = meshOwnerName.get(h.object) || h.object.name;
+    const k = kindOf(owner);
+    const cn = k && DATA.kinds[k] ? DATA.kinds[k].cn : owner;
+    lbl.textContent = `${cn} (${owner})`;
+    renderer.domElement.style.cursor = 'pointer';
+  } else {
+    lbl.textContent = '点击任意 3D 零件查看《零件手册》详情';
+    renderer.domElement.style.cursor = 'grab';
+  }
+});
+renderer.domElement.addEventListener('pointerup', e => {
+  if (Math.hypot(e.clientX - downXY.x, e.clientY - downXY.y) > 5) return;
+  const h = rayPick(e.clientX, e.clientY);
+  if (!h) {
+    if (window.innerWidth < 1180) { setLeftOpen(false); setRightOpen(false); }
+    return;
+  }
+  const owner = meshOwnerName.get(h.object) || h.object.name;
+  highlightMesh(objByName.get(owner) || h.object);
+  showHandbook(owner);
+  setRightOpen(true); // Auto-slide open handbook drawer when user clicks a 3D part!
+});
+renderer.domElement.addEventListener('dblclick', e => {
+  const h = rayPick(e.clientX, e.clientY);
+  if (!h) return;
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  flyTo(h.point.clone().addScaledVector(dir, 0.24).toArray(), h.point.toArray());
+});
+
+// ---------------------------------------------------------------------------
+// Wire All Controls (Timeline, Manual Cutaway Slider, Flowlines, Toggles)
+// ---------------------------------------------------------------------------
+document.getElementById('sl-frame').addEventListener('input', e => {
+  state.playing = false;
+  document.getElementById('btn-play').textContent = '▶ 播放 20s 动画';
+  state.stopDeltas = {};
+  state.stopShowFilter = null;
+  activeStop = null;
+  document.querySelectorAll('.stop-btn').forEach(b => b.classList.remove('active'));
+  updateMeshVisibility();
+  evaluateFrame(parseFloat(e.target.value));
+});
+
+document.querySelectorAll('.tl-mark').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.playing = false;
+    document.getElementById('btn-play').textContent = '▶ 播放 20s 动画';
+    state.stopDeltas = {};
+    state.stopShowFilter = null;
+    updateMeshVisibility();
+    evaluateFrame(parseInt(btn.dataset.f, 10));
+  });
+});
+
+document.getElementById('btn-play').addEventListener('click', () => {
+  state.playing = !state.playing;
+  if (state.playing) {
+    state.stopDeltas = {};
+    state.stopShowFilter = null;
+    state.cutManual = false;
+    document.getElementById('chk-cut-manual').checked = false;
+    if (state.frame >= 599) state.frame = 1;
+    updateMeshVisibility();
+  }
+  document.getElementById('btn-play').textContent = state.playing ? '⏸ 暂停播放' : '▶ 播放 20s 动画';
+});
+
+document.getElementById('chk-cut-manual').addEventListener('change', e => {
+  state.cutManual = e.target.checked;
+  updateCutawayPlane();
+});
+document.getElementById('sl-cut').addEventListener('input', e => {
+  state.cutManual = true;
+  document.getElementById('chk-cut-manual').checked = true;
+  state.cutMm = parseFloat(e.target.value);
+  updateCutawayPlane();
+});
+document.getElementById('btn-cut-qwerty').addEventListener('click', () => {
+  state.cutManual = true;
+  document.getElementById('chk-cut-manual').checked = true;
+  state.cutMm = DATA ? DATA.y_cut_mm : 74.8;
+  document.getElementById('sl-cut').value = state.cutMm;
+  updateCutawayPlane();
+});
+document.getElementById('btn-cut-off').addEventListener('click', () => {
+  state.cutManual = true;
+  document.getElementById('chk-cut-manual').checked = false;
+  state.cutMm = -10;
+  document.getElementById('sl-cut').value = -10;
+  state.stopDeltas = {};
+  updateCutawayPlane();
+});
+
+document.getElementById('chk-flow-sig').addEventListener('change', e => {
+  state.showFlowSig = e.target.checked;
+  if (flowSigObj) flowSigObj.visible = state.showFlowSig;
+});
+document.getElementById('chk-flow-pwr').addEventListener('change', e => {
+  state.showFlowPwr = e.target.checked;
+  if (flowPwrObj) flowPwrObj.visible = state.showFlowPwr;
+});
+document.getElementById('chk-pins').addEventListener('change', e => { state.showPins = e.target.checked; });
+document.getElementById('chk-xray').addEventListener('change', e => { state.xrayCase = e.target.checked; updateXRay(); });
+document.getElementById('chk-dark').addEventListener('change', e => {
+  document.body.classList.toggle('dark', e.target.checked);
+  scene.environmentIntensity = e.target.checked ? 0.98 : 0.78;
+});
+
+document.getElementById('btn-show-all').addEventListener('click', () => {
+  state.soloCol = null; state.hiddenCols.clear(); state.stopShowFilter = null;
+  updateMeshVisibility();
+});
+document.getElementById('btn-reset-all').addEventListener('click', () => applyStop('04', true));
+
+// Collapsible Drawer Controls + Top Stop-Stepper + Clean Canvas Toggle (Shortcut: H)
+const panelLeft = document.getElementById('panel-left');
+const panelRight = document.getElementById('panel-right');
+const fabLeft = document.getElementById('fab-left');
+const fabRight = document.getElementById('fab-right');
+const btnImmersive = document.getElementById('btn-immersive');
+
+function syncDrawerState() {
+  const lOpen = !panelLeft.classList.contains('collapsed');
+  const rOpen = !panelRight.classList.contains('collapsed');
+  fabLeft.classList.toggle('show', !lOpen);
+  fabRight.classList.toggle('show', !rOpen);
+  const anyOpen = lOpen || rOpen;
+  const pureMode = !anyOpen && !state.showPins;
+  btnImmersive.classList.toggle('on', pureMode);
+  btnImmersive.textContent = anyOpen ? '⛶ 收起面板' : (state.showPins ? '⛶ 纯净画布' : '🏷️ 显示图例');
+  updateCameraProjection();
+}
+function setLeftOpen(open) {
+  panelLeft.classList.toggle('collapsed', !open);
+  if (open && window.innerWidth < 1180) panelRight.classList.add('collapsed');
+  syncDrawerState();
+}
+function setRightOpen(open) {
+  panelRight.classList.toggle('collapsed', !open);
+  if (open && window.innerWidth < 1180) panelLeft.classList.add('collapsed');
+  syncDrawerState();
+}
+
+document.getElementById('btn-hide-left').addEventListener('click', () => setLeftOpen(false));
+document.getElementById('btn-hide-right').addEventListener('click', () => setRightOpen(false));
+fabLeft.addEventListener('click', () => setLeftOpen(true));
+fabRight.addEventListener('click', () => setRightOpen(true));
+btnImmersive.addEventListener('click', () => {
+  const anyOpen = !panelLeft.classList.contains('collapsed') || !panelRight.classList.contains('collapsed');
+  if (anyOpen) {
+    panelLeft.classList.add('collapsed');
+    panelRight.classList.add('collapsed');
+  } else {
+    state.showPins = !state.showPins;
+    document.getElementById('chk-pins').checked = state.showPins;
+  }
+  syncDrawerState();
+});
+
+function stepStop(delta) {
+  if (!DATA || !DATA.stops.length) return;
+  const idx = activeStop ? DATA.stops.findIndex(s => s.id === activeStop.id) : 0;
+  const next = (idx + delta + DATA.stops.length) % DATA.stops.length;
+  applyStop(DATA.stops[next].id, true);
+}
+document.getElementById('btn-prev-stop').addEventListener('click', () => stepStop(-1));
+document.getElementById('btn-next-stop').addEventListener('click', () => stepStop(1));
+document.getElementById('step-label').addEventListener('click', () => setLeftOpen(panelLeft.classList.contains('collapsed')));
+
+window.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey) return;
+  if (e.key === 'h' || e.key === 'H') btnImmersive.click();
+});
+syncDrawerState();
+
+window.addEventListener('resize', () => {
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  updateCameraProjection();
+});
+
+// ---------------------------------------------------------------------------
+// 60 FPS Render Loop (Live Flowline Pulses + Animation + 3D Pins)
+// ---------------------------------------------------------------------------
+const vProj = new THREE.Vector3();
+let lastTs = performance.now();
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min((now - lastTs) * 0.001, 0.05);
+  lastTs = now;
+
+  // Animate glowing energy pulses along Blue Signal & Orange Power streams!
+  matFlowSignal.uniforms.uTime.value = now * 0.001;
+  matFlowPower.uniforms.uTime.value = now * 0.001;
+
+  if (state.playing) {
+    let nextF = state.frame + dt * 30.0;
+    if (nextF > 600) nextF = 1;
+    evaluateFrame(nextF);
+  }
+
+  if (camFlight) {
+    const u = Math.min(1, (now - camFlight.t0) / camFlight.dur);
+    const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    camera.position.lerpVectors(camFlight.p0, camFlight.p1, k);
+    controls.target.lerpVectors(camFlight.g0, camFlight.g1, k);
+    if (u >= 1) camFlight = null;
+  }
+
+  controls.update();
+
+  // Project active Stop's 3D callout pins dynamically using ACTUAL open/collapsed drawer bounds!
+  const W = window.innerWidth, H = window.innerHeight;
+  const minX = panelLeft.classList.contains('collapsed')  ? 24 : 256;
+  const maxX = panelRight.classList.contains('collapsed') ? (W - 24) : (W - 292);
+  const pinsOn = state.showPins && activeStop && !state.playing;
+  const visiblePins = [];
+  pinEls.forEach(({ el, worldPos }) => {
+    if (!pinsOn) { el.style.display = 'none'; return; }
+    vProj.copy(worldPos).project(camera);
+    if (vProj.z > 1) { el.style.display = 'none'; return; }
+    const x = (vProj.x * 0.5 + 0.5) * W;
+    const y = (-vProj.y * 0.5 + 0.5) * H;
+    if (x < minX - 20 || x > maxX + 20 || y < 52 || y > H - 82) {
+      el.style.display = 'none'; return;
+    }
+    visiblePins.push({ el, x, y });
+  });
+  // 4 lightweight iterations of vertical repulsion to prevent pill overlap
+  for (let it = 0; it < 4; it++) {
+    for (let i = 0; i < visiblePins.length; i++) {
+      for (let j = i + 1; j < visiblePins.length; j++) {
+        const a = visiblePins[i], b = visiblePins[j];
+        if (Math.abs(a.x - b.x) < 92 && Math.abs(a.y - b.y) < 25) {
+          const push = (25 - Math.abs(a.y - b.y)) * 0.52;
+          if (a.y <= b.y) { a.y -= push; b.y += push; }
+          else { a.y += push; b.y -= push; }
+        }
+      }
+    }
+  }
+  visiblePins.forEach(p => {
+    p.el.style.display = 'flex';
+    p.el.style.left = `${Math.max(minX + 36, Math.min(maxX - 46, p.x))}px`;
+    p.el.style.top  = `${Math.max(56, Math.min(H - 86, p.y))}px`;
+  });
+
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

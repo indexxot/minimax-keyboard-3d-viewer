@@ -1,0 +1,2037 @@
+{
+  "fps": 30,
+  "frame_end": 600,
+  "y_cut_mm": 74.775,
+  "sec_park_mm": -6.0,
+  "tilt_deg": 5.0,
+  "stops": [
+    {
+      "id": "01",
+      "title": "整机外观",
+      "frame": 1,
+      "camPos": [
+        -0.4919,
+        0.49,
+        0.67394
+      ],
+      "camTgt": [
+        -0.02,
+        0.015,
+        -0.0
+      ],
+      "show": null,
+      "deltas": {},
+      "notes": "整机的外部构成：上盖、键帽、旋钮、OLED 屏、8 颗上盖螺丝。USB-C 口在右侧壁靠前的位置，从这个角度只能看到侧壁。键帽与上盖开口之间每边留 1 mm 间隙。",
+      "pins": [
+        {
+          "label": "上盖",
+          "pos": [
+            0.06,
+            0.02331,
+            0.06741
+          ],
+          "obj": null
+        },
+        {
+          "label": "键帽",
+          "pos": [
+            -0.02381,
+            0.03179,
+            -0.00329
+          ],
+          "obj": "KEY_R2_C06_Y"
+        },
+        {
+          "label": "旋钮",
+          "pos": [
+            0.14288,
+            0.04301,
+            -0.05012
+          ],
+          "obj": "KNOB_Walnut"
+        },
+        {
+          "label": "OLED 屏",
+          "pos": [
+            0.1143,
+            0.03232,
+            -0.05105
+          ],
+          "obj": "OLED_Module"
+        },
+        {
+          "label": "上盖螺丝",
+          "pos": [
+            0.1569,
+            0.01579,
+            0.06676
+          ],
+          "obj": "SCR_TopCase_02_M2.5x12"
+        },
+        {
+          "label": "下壳",
+          "pos": [
+            0.04,
+            0.00905,
+            0.06978
+          ],
+          "obj": null
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "底部",
+      "frame": 1,
+      "camPos": [
+        0.58507,
+        0.67644,
+        0.58507
+      ],
+      "camTgt": [
+        0.0,
+        0.03,
+        -0.0
+      ],
+      "show": null,
+      "deltas": {
+        "KB_Root": {
+          "rot": [
+            3.141592653589793,
+            0,
+            0
+          ],
+          "loc": [
+            0,
+            0,
+            0.06
+          ]
+        }
+      },
+      "notes": "底面有四个橡胶脚垫和一块镜面不锈钢配重。配重用 4 颗 M3 螺丝从内侧锁住，所以底面看不到螺丝头。USB-C 口在右侧壁。",
+      "pins": [
+        {
+          "label": "配重",
+          "pos": [
+            -0.0,
+            0.0575,
+            -0.0
+          ],
+          "obj": "CASE_Weight"
+        },
+        {
+          "label": "脚垫",
+          "pos": [
+            0.128,
+            0.0595,
+            -0.058
+          ],
+          "obj": "FOOT_Rubber_02"
+        },
+        {
+          "label": "USB-C 口",
+          "pos": [
+            0.1605,
+            0.04951,
+            -0.05565
+          ],
+          "obj": null
+        },
+        {
+          "label": "下壳",
+          "pos": [
+            0.12,
+            0.059,
+            0.03131
+          ],
+          "obj": null
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "拆键帽与上盖",
+      "frame": 271,
+      "camPos": [
+        -1.08837,
+        1.40149,
+        1.60839
+      ],
+      "camTgt": [
+        -0.03129,
+        0.14106,
+        -0.01938
+      ],
+      "show": null,
+      "deltas": {},
+      "notes": "先旋出 8 颗上盖螺丝，再拔键帽和旋钮，最后整体提起上盖。此时露出定位板上的轴体，以及夹在 F 区和数字行之间的黄铜定位板。",
+      "pins": [
+        {
+          "label": "键帽",
+          "pos": [
+            -0.02381,
+            0.25693,
+            0.01641
+          ],
+          "obj": "KEY_R2_C06_Y"
+        },
+        {
+          "label": "旋钮",
+          "pos": [
+            0.14288,
+            0.26815,
+            -0.03042
+          ],
+          "obj": "KNOB_Walnut"
+        },
+        {
+          "label": "上盖螺丝",
+          "pos": [
+            0.1569,
+            0.23695,
+            0.0861
+          ],
+          "obj": "SCR_TopCase_02_M2.5x12"
+        },
+        {
+          "label": "上盖",
+          "pos": [
+            0.06,
+            0.22056,
+            0.08467
+          ],
+          "obj": null
+        },
+        {
+          "label": "OLED 屏",
+          "pos": [
+            0.1143,
+            0.22957,
+            -0.0338
+          ],
+          "obj": "OLED_Module"
+        },
+        {
+          "label": "轴体",
+          "pos": [
+            -0.02381,
+            0.02498,
+            -0.00389
+          ],
+          "obj": "SW_R2_C06_Y"
+        },
+        {
+          "label": "定位板",
+          "pos": [
+            -0.0,
+            0.02694,
+            -0.03717
+          ],
+          "obj": null
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "爆炸全景",
+      "frame": 421,
+      "camPos": [
+        -0.86374,
+        1.10973,
+        1.43821
+      ],
+      "camTgt": [
+        -0.02714,
+        0.14371,
+        -0.01082
+      ],
+      "show": null,
+      "deltas": {},
+      "notes": "全部零件沿装配方向（垂直于 5° 倾斜面）分层散开。自上而下：键帽、旋钮、上盖螺丝、上盖、OLED、轴体、卫星轴、垫条、定位板、板棉、卫星轴螺钉、电路板、底棉、电池、USB-C 子板、下壳、配重螺丝、配重、脚垫。",
+      "pins": [
+        {
+          "label": "键帽",
+          "pos": [
+            -0.02381,
+            0.25693,
+            0.01641
+          ],
+          "obj": "KEY_R2_C06_Y"
+        },
+        {
+          "label": "旋钮",
+          "pos": [
+            0.14288,
+            0.26815,
+            -0.03042
+          ],
+          "obj": "KNOB_Walnut"
+        },
+        {
+          "label": "上盖螺丝",
+          "pos": [
+            0.1569,
+            0.23695,
+            0.0861
+          ],
+          "obj": "SCR_TopCase_02_M2.5x12"
+        },
+        {
+          "label": "上盖",
+          "pos": [
+            0.06,
+            0.22056,
+            0.08467
+          ],
+          "obj": null
+        },
+        {
+          "label": "OLED 屏",
+          "pos": [
+            0.1143,
+            0.21562,
+            -0.03502
+          ],
+          "obj": "OLED_Module"
+        },
+        {
+          "label": "轴体",
+          "pos": [
+            -0.02381,
+            0.19633,
+            0.0111
+          ],
+          "obj": "SW_R2_C06_Y"
+        },
+        {
+          "label": "卫星轴",
+          "pos": [
+            -0.02143,
+            0.17497,
+            0.06766
+          ],
+          "obj": "STAB_Space"
+        },
+        {
+          "label": "上垫条",
+          "pos": [
+            -0.1564,
+            0.16506,
+            0.04328
+          ],
+          "obj": "GASKET_Top_L1"
+        },
+        {
+          "label": "定位板",
+          "pos": [
+            -0.0,
+            0.16242,
+            -0.02531
+          ],
+          "obj": null
+        },
+        {
+          "label": "下垫条",
+          "pos": [
+            -0.1564,
+            0.14842,
+            0.04182
+          ],
+          "obj": "GASKET_Bot_L1"
+        },
+        {
+          "label": "板棉",
+          "pos": [
+            -0.0,
+            0.1435,
+            -0.02697
+          ],
+          "obj": null
+        },
+        {
+          "label": "卫星轴螺钉",
+          "pos": [
+            0.0991,
+            0.13244,
+            -0.01361
+          ],
+          "obj": "SCR_Stab_01_M2x4.5"
+        },
+        {
+          "label": "电路板",
+          "pos": [
+            -0.15,
+            0.11959,
+            -0.02906
+          ],
+          "obj": null
+        },
+        {
+          "label": "底棉",
+          "pos": [
+            0.15,
+            0.09732,
+            -0.03101
+          ],
+          "obj": null
+        },
+        {
+          "label": "电池",
+          "pos": [
+            0.0026,
+            0.07245,
+            0.0037
+          ],
+          "obj": "BATT_Pack"
+        },
+        {
+          "label": "USB-C 子板",
+          "pos": [
+            0.1431,
+            0.05215,
+            0.0591
+          ],
+          "obj": "DB_USBC"
+        },
+        {
+          "label": "下壳",
+          "pos": [
+            0.1605,
+            0.03558,
+            0.04199
+          ],
+          "obj": null
+        },
+        {
+          "label": "配重螺丝",
+          "pos": [
+            0.088,
+            0.0175,
+            0.025
+          ],
+          "obj": "SCR_Weight_02_M3x6"
+        },
+        {
+          "label": "配重",
+          "pos": [
+            -0.0,
+            0.0025,
+            0.0
+          ],
+          "obj": "CASE_Weight"
+        },
+        {
+          "label": "脚垫",
+          "pos": [
+            0.128,
+            0.0005,
+            0.058
+          ],
+          "obj": "FOOT_Rubber_02"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "轴体剖面",
+      "frame": 1,
+      "camPos": [
+        -0.05689,
+        0.05794,
+        0.23143
+      ],
+      "camTgt": [
+        -0.02381,
+        0.02454,
+        -0.00393
+      ],
+      "show": null,
+      "deltas": {
+        "SECTION_Plane": {
+          "loc": [
+            0,
+            0.08077500000000001,
+            0
+          ]
+        }
+      },
+      "notes": "沿 QWERTY 行中心剖开，装配状态下的真实层叠。自上而下：键帽、轴体（轴心、弹簧、触片、上盖）、定位板、板棉、电路板、轴座、底棉、电池。弹簧套在中心导杆上，触片在后侧腔体内。",
+      "pins": [
+        {
+          "label": "键帽",
+          "pos": [
+            -0.02881,
+            0.034,
+            -0.0031
+          ],
+          "obj": null
+        },
+        {
+          "label": "轴心",
+          "pos": [
+            -0.02381,
+            0.03151,
+            -0.00332
+          ],
+          "obj": null
+        },
+        {
+          "label": "弹簧",
+          "pos": [
+            -0.02601,
+            0.02354,
+            -0.00401
+          ],
+          "obj": null
+        },
+        {
+          "label": "触片",
+          "pos": [
+            -0.02761,
+            0.02676,
+            -0.00634
+          ],
+          "obj": null
+        },
+        {
+          "label": "轴体上盖",
+          "pos": [
+            -0.03001,
+            0.02703,
+            -0.00371
+          ],
+          "obj": null
+        },
+        {
+          "label": "定位板",
+          "pos": [
+            -0.03331,
+            0.02329,
+            -0.00404
+          ],
+          "obj": null
+        },
+        {
+          "label": "板棉",
+          "pos": [
+            -0.03331,
+            0.02105,
+            -0.00423
+          ],
+          "obj": null
+        },
+        {
+          "label": "电路板",
+          "pos": [
+            -0.03331,
+            0.01826,
+            -0.00448
+          ],
+          "obj": null
+        },
+        {
+          "label": "轴座",
+          "pos": [
+            -0.02881,
+            0.01657,
+            -0.00462
+          ],
+          "obj": null
+        },
+        {
+          "label": "底棉",
+          "pos": [
+            -0.03331,
+            0.01428,
+            -0.00482
+          ],
+          "obj": null
+        },
+        {
+          "label": "电池",
+          "pos": [
+            -0.03331,
+            0.01109,
+            -0.0051
+          ],
+          "obj": null
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "电路板正面",
+      "frame": 421,
+      "camPos": [
+        -0.19225,
+        0.91904,
+        0.5371
+      ],
+      "camTgt": [
+        0.0,
+        0.11627,
+        0.00889
+      ],
+      "show": [
+        "PCB_",
+        "U1_",
+        "U2_",
+        "U3_",
+        "Y1_",
+        "L1_",
+        "J1_",
+        "J2_",
+        "J3_",
+        "BATT",
+        "WIRE",
+        "CONN_Batt",
+        "DB_",
+        "CABLE_FPC",
+        "FOAM_Bottom",
+        "CASE_Bottom",
+        "SCR_Weight",
+        "CASE_Weight",
+        "FOOT"
+      ],
+      "deltas": {},
+      "notes": "只看电路板正面及以下各层。正面有 81 颗灯珠、主控、晶振、电源管理、电感、OLED 座，以及信号和供电两组主干走线。右下角是 USB-C 子板。",
+      "pins": [
+        {
+          "label": "主控",
+          "pos": [
+            0.06,
+            0.12029,
+            -0.029
+          ],
+          "obj": "U1_MCU"
+        },
+        {
+          "label": "晶振",
+          "pos": [
+            0.044,
+            0.11999,
+            -0.02903
+          ],
+          "obj": "Y1_Crystal"
+        },
+        {
+          "label": "电源管理",
+          "pos": [
+            0.105,
+            0.12107,
+            -0.04088
+          ],
+          "obj": "U2_PMIC"
+        },
+        {
+          "label": "电感",
+          "pos": [
+            0.118,
+            0.12171,
+            -0.04183
+          ],
+          "obj": "L1_Inductor"
+        },
+        {
+          "label": "OLED 座",
+          "pos": [
+            0.1143,
+            0.12019,
+            -0.02901
+          ],
+          "obj": "J3_OLED_Conn"
+        },
+        {
+          "label": "灯珠",
+          "pos": [
+            -0.02381,
+            0.11669,
+            0.00924
+          ],
+          "obj": "PCB_LED_R2_C06_Y"
+        },
+        {
+          "label": "走线",
+          "pos": [
+            0.1343,
+            0.11545,
+            0.01886
+          ],
+          "obj": null
+        },
+        {
+          "label": "电路板",
+          "pos": [
+            -0.12,
+            0.11278,
+            0.04874
+          ],
+          "obj": null
+        },
+        {
+          "label": "USB-C 子板",
+          "pos": [
+            0.1431,
+            0.05215,
+            0.0591
+          ],
+          "obj": "DB_USBC"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "电路板背面",
+      "frame": 421,
+      "camPos": [
+        -0.21545,
+        0.94171,
+        0.60737
+      ],
+      "camTgt": [
+        0.0,
+        0.19098,
+        0.01543
+      ],
+      "show": [
+        "PCB_",
+        "U1_",
+        "U2_",
+        "U3_",
+        "Y1_",
+        "L1_",
+        "J1_",
+        "J2_",
+        "J3_",
+        "BATT",
+        "WIRE",
+        "CONN_Batt",
+        "DB_",
+        "CABLE_FPC",
+        "FOAM_Bottom",
+        "CASE_Bottom",
+        "SCR_Weight",
+        "CASE_Weight",
+        "FOOT"
+      ],
+      "deltas": {
+        "PCB_Main": {
+          "rot": [
+            3.141592653589793,
+            0,
+            0
+          ],
+          "loc": [
+            0,
+            0,
+            0.075
+          ]
+        }
+      },
+      "notes": "把电路板翻过来看背面：81 个热插拔轴座、电池座、FPC 座。轴座夹住轴体引脚，所以换轴不用焊接。",
+      "pins": [
+        {
+          "label": "热插拔轴座",
+          "pos": [
+            -0.02445,
+            0.19127,
+            0.02257
+          ],
+          "obj": "PCB_HS_R2_C06_Y"
+        },
+        {
+          "label": "电池座",
+          "pos": [
+            0.145,
+            0.19088,
+            0.02596
+          ],
+          "obj": "J1_Batt_Header"
+        },
+        {
+          "label": "FPC 座",
+          "pos": [
+            0.1415,
+            0.19639,
+            -0.03931
+          ],
+          "obj": "J2_FPC_Conn"
+        },
+        {
+          "label": "电路板",
+          "pos": [
+            -0.12,
+            0.1875,
+            0.05528
+          ],
+          "obj": null
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "电池与线束",
+      "frame": 421,
+      "camPos": [
+        -0.12597,
+        0.45493,
+        0.32385
+      ],
+      "camTgt": [
+        0.04,
+        0.03361,
+        0.0117
+      ],
+      "show": [
+        "BATT",
+        "WIRE",
+        "CONN_Batt",
+        "DB_",
+        "CABLE_FPC",
+        "CASE_Bottom",
+        "SCR_Weight",
+        "CASE_Weight",
+        "FOOT"
+      ],
+      "deltas": {},
+      "notes": "只看电池、线束和下壳。电池放在下壳的电池仓里，正负线从保护板出发，贴着下壳走到右侧的电池插头。USB-C 母座装在独立子板上，用 FPC 排线连回主板。",
+      "pins": [
+        {
+          "label": "电池",
+          "pos": [
+            0.0026,
+            0.07245,
+            0.0037
+          ],
+          "obj": "BATT_Pack"
+        },
+        {
+          "label": "保护板",
+          "pos": [
+            0.053,
+            0.07342,
+            0.00414
+          ],
+          "obj": null
+        },
+        {
+          "label": "电源线",
+          "pos": [
+            0.09799,
+            0.07561,
+            -0.00439
+          ],
+          "obj": "WIRE_Batt_Pos"
+        },
+        {
+          "label": "电池插头",
+          "pos": [
+            0.145,
+            0.07707,
+            -0.00658
+          ],
+          "obj": "CONN_Batt_Plug"
+        },
+        {
+          "label": "USB-C 子板",
+          "pos": [
+            0.1431,
+            0.05215,
+            0.0591
+          ],
+          "obj": "DB_USBC"
+        },
+        {
+          "label": "母座",
+          "pos": [
+            0.1508,
+            0.05432,
+            0.05949
+          ],
+          "obj": "DB_USBC_Receptacle"
+        },
+        {
+          "label": "FPC 排线",
+          "pos": [
+            0.1415,
+            0.05436,
+            0.06086
+          ],
+          "obj": "CABLE_FPC_USBC"
+        },
+        {
+          "label": "电池仓",
+          "pos": [
+            -0.053,
+            0.02842,
+            0.0263
+          ],
+          "obj": null
+        },
+        {
+          "label": "配重螺丝",
+          "pos": [
+            0.088,
+            0.0175,
+            0.025
+          ],
+          "obj": "SCR_Weight_02_M3x6"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "卫星轴与定位板",
+      "frame": 421,
+      "camPos": [
+        0.32888,
+        0.71197,
+        0.71862
+      ],
+      "camTgt": [
+        0.0,
+        0.16707,
+        0.01334
+      ],
+      "show": [
+        "STAB",
+        "SCR_Stab",
+        "PLATE",
+        "GASKET"
+      ],
+      "deltas": {},
+      "notes": "只看卫星轴、定位板和垫条。黄铜定位板上有 81 个轴孔、8 个卫星轴孔和 8 个耳片；耳片上下各贴一条硅胶垫条，夹在上下壳之间。空格键的卫星轴钢丝最长。",
+      "pins": [
+        {
+          "label": "卫星轴",
+          "pos": [
+            0.0294,
+            0.17665,
+            0.06678
+          ],
+          "obj": null
+        },
+        {
+          "label": "钢丝",
+          "pos": [
+            -0.02143,
+            0.16932,
+            0.07376
+          ],
+          "obj": null
+        },
+        {
+          "label": "定位板",
+          "pos": [
+            -0.0,
+            0.16242,
+            -0.02531
+          ],
+          "obj": null
+        },
+        {
+          "label": "耳片",
+          "pos": [
+            0.08,
+            0.15339,
+            0.07799
+          ],
+          "obj": null
+        },
+        {
+          "label": "上垫条",
+          "pos": [
+            0.08,
+            0.16195,
+            0.07884
+          ],
+          "obj": "GASKET_Top_F2"
+        },
+        {
+          "label": "下垫条",
+          "pos": [
+            0.08,
+            0.14531,
+            0.07738
+          ],
+          "obj": "GASKET_Bot_F2"
+        },
+        {
+          "label": "卫星轴螺钉",
+          "pos": [
+            0.0991,
+            0.13244,
+            -0.01361
+          ],
+          "obj": "SCR_Stab_01_M2x4.5"
+        },
+        {
+          "label": "轴孔",
+          "pos": [
+            0.05239,
+            0.15952,
+            0.00788
+          ],
+          "obj": null
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "剖面与流线",
+      "frame": 510,
+      "camPos": [
+        -0.45687,
+        0.80714,
+        1.51037
+      ],
+      "camTgt": [
+        -0.02267,
+        0.13906,
+        0.00157
+      ],
+      "show": null,
+      "deltas": {},
+      "notes": "在爆炸状态下剖开 QWERTY 行。蓝色是信号路径：P 键 → 轴体 → 走线 → 主控 → FPC → USB-C。橙色是供电路径：电池 → 电源线 → 电池座 → 电源管理 → 灯珠 → 键帽。电池到电池座这一段在电路板下方，流线画在剖切面上。",
+      "pins": [
+        {
+          "label": "信号起点：P 键",
+          "pos": [
+            0.05239,
+            0.26174,
+            0.01783
+          ],
+          "obj": null
+        },
+        {
+          "label": "信号终点：USB-C",
+          "pos": [
+            0.164,
+            0.05432,
+            0.05949
+          ],
+          "obj": null
+        },
+        {
+          "label": "供电起点：电池",
+          "pos": [
+            0.0,
+            0.07276,
+            0.0013
+          ],
+          "obj": null
+        },
+        {
+          "label": "供电终点：键帽",
+          "pos": [
+            0.1143,
+            0.26174,
+            0.01783
+          ],
+          "obj": null
+        },
+        {
+          "label": "主控",
+          "pos": [
+            0.06,
+            0.12029,
+            -0.029
+          ],
+          "obj": "U1_MCU"
+        },
+        {
+          "label": "电源管理",
+          "pos": [
+            0.105,
+            0.12107,
+            -0.04088
+          ],
+          "obj": "U2_PMIC"
+        },
+        {
+          "label": "电池",
+          "pos": [
+            0.0026,
+            0.07245,
+            0.0037
+          ],
+          "obj": "BATT_Pack"
+        },
+        {
+          "label": "USB-C 子板",
+          "pos": [
+            0.1431,
+            0.05215,
+            0.0591
+          ],
+          "obj": "DB_USBC"
+        },
+        {
+          "label": "剖切面",
+          "pos": [
+            0.15,
+            0.22676,
+            0.01377
+          ],
+          "obj": null
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "name": "01_外壳_Case",
+      "objs": [
+        "CASE_Top",
+        "CASE_Bottom",
+        "CASE_Weight",
+        "FOOT_Rubber_01",
+        "FOOT_Rubber_02",
+        "FOOT_Rubber_03",
+        "FOOT_Rubber_04",
+        "SCR_TopCase_01_M2.5x12",
+        "SCR_TopCase_02_M2.5x12",
+        "SCR_TopCase_03_M2.5x12",
+        "SCR_TopCase_04_M2.5x12",
+        "SCR_TopCase_05_M2.5x12",
+        "SCR_TopCase_06_M2.5x12",
+        "SCR_TopCase_07_M2.5x12",
+        "SCR_TopCase_08_M2.5x12",
+        "SCR_Weight_01_M3x6",
+        "SCR_Weight_02_M3x6",
+        "SCR_Weight_03_M3x6",
+        "SCR_Weight_04_M3x6"
+      ]
+    },
+    {
+      "name": "02_键帽_Keycaps",
+      "objs": [
+        "KEY_R0_C00_Esc",
+        "KEY_R0_C01_F1",
+        "KEY_R0_C02_F2",
+        "KEY_R0_C03_F3",
+        "KEY_R0_C04_F4",
+        "KEY_R0_C05_F5",
+        "KEY_R0_C06_F6",
+        "KEY_R0_C07_F7",
+        "KEY_R0_C08_F8",
+        "KEY_R0_C09_F9",
+        "KEY_R0_C10_F10",
+        "KEY_R0_C11_F11",
+        "KEY_R0_C12_F12",
+        "KEY_R1_C00_Grave",
+        "KEY_R1_C01_1",
+        "KEY_R1_C02_2",
+        "KEY_R1_C03_3",
+        "KEY_R1_C04_4",
+        "KEY_R1_C05_5",
+        "KEY_R1_C06_6",
+        "KEY_R1_C07_7",
+        "KEY_R1_C08_8",
+        "KEY_R1_C09_9",
+        "KEY_R1_C10_0",
+        "KEY_R1_C11_Minus",
+        "KEY_R1_C12_Equal",
+        "KEY_R1_C13_Backspace",
+        "KEY_R1_C15_Del",
+        "KEY_R2_C00_Tab",
+        "KEY_R2_C01_Q",
+        "KEY_R2_C02_W",
+        "KEY_R2_C03_E",
+        "KEY_R2_C04_R",
+        "KEY_R2_C05_T",
+        "KEY_R2_C06_Y",
+        "KEY_R2_C07_U",
+        "KEY_R2_C08_I",
+        "KEY_R2_C09_O",
+        "KEY_R2_C10_P",
+        "KEY_R2_C11_LBracket",
+        "KEY_R2_C12_RBracket",
+        "KEY_R2_C13_Backslash",
+        "KEY_R2_C15_PgUp",
+        "KEY_R3_C00_Caps",
+        "KEY_R3_C01_A",
+        "KEY_R3_C02_S",
+        "KEY_R3_C03_D",
+        "KEY_R3_C04_F",
+        "KEY_R3_C05_G",
+        "KEY_R3_C06_H",
+        "KEY_R3_C07_J",
+        "KEY_R3_C08_K",
+        "KEY_R3_C09_L",
+        "KEY_R3_C10_Semicolon",
+        "KEY_R3_C11_Quote",
+        "KEY_R3_C12_Enter",
+        "KEY_R3_C15_PgDn",
+        "KEY_R4_C00_LShift",
+        "KEY_R4_C02_Z",
+        "KEY_R4_C03_X",
+        "KEY_R4_C04_C",
+        "KEY_R4_C05_V",
+        "KEY_R4_C06_B",
+        "KEY_R4_C07_N",
+        "KEY_R4_C08_M",
+        "KEY_R4_C09_Comma",
+        "KEY_R4_C10_Period",
+        "KEY_R4_C11_Slash",
+        "KEY_R4_C12_RShift",
+        "KEY_R4_C14_Up",
+        "KEY_R4_C15_End",
+        "KEY_R5_C00_LCtrl",
+        "KEY_R5_C01_Win",
+        "KEY_R5_C02_LAlt",
+        "KEY_R5_C03_Space",
+        "KEY_R5_C10_RAlt",
+        "KEY_R5_C11_Fn",
+        "KEY_R5_C12_RCtrl",
+        "KEY_R5_C13_Left",
+        "KEY_R5_C14_Down",
+        "KEY_R5_C15_Right",
+        "KNOB_Walnut",
+        "SCR_KnobSet_M3x3"
+      ]
+    },
+    {
+      "name": "03_轴体_Switches",
+      "objs": [
+        "SW_R0_C00_Esc",
+        "SW_R0_C01_F1",
+        "SW_R0_C02_F2",
+        "SW_R0_C03_F3",
+        "SW_R0_C04_F4",
+        "SW_R0_C05_F5",
+        "SW_R0_C06_F6",
+        "SW_R0_C07_F7",
+        "SW_R0_C08_F8",
+        "SW_R0_C09_F9",
+        "SW_R0_C10_F10",
+        "SW_R0_C11_F11",
+        "SW_R0_C12_F12",
+        "SW_R1_C00_Grave",
+        "SW_R1_C01_1",
+        "SW_R1_C02_2",
+        "SW_R1_C03_3",
+        "SW_R1_C04_4",
+        "SW_R1_C05_5",
+        "SW_R1_C06_6",
+        "SW_R1_C07_7",
+        "SW_R1_C08_8",
+        "SW_R1_C09_9",
+        "SW_R1_C10_0",
+        "SW_R1_C11_Minus",
+        "SW_R1_C12_Equal",
+        "SW_R1_C13_Backspace",
+        "SW_R1_C15_Del",
+        "SW_R2_C00_Tab",
+        "SW_R2_C01_Q",
+        "SW_R2_C02_W",
+        "SW_R2_C03_E",
+        "SW_R2_C04_R",
+        "SW_R2_C05_T",
+        "SW_R2_C06_Y",
+        "SW_R2_C07_U",
+        "SW_R2_C08_I",
+        "SW_R2_C09_O",
+        "SW_R2_C10_P",
+        "SW_R2_C11_LBracket",
+        "SW_R2_C12_RBracket",
+        "SW_R2_C13_Backslash",
+        "SW_R2_C15_PgUp",
+        "SW_R3_C00_Caps",
+        "SW_R3_C01_A",
+        "SW_R3_C02_S",
+        "SW_R3_C03_D",
+        "SW_R3_C04_F",
+        "SW_R3_C05_G",
+        "SW_R3_C06_H",
+        "SW_R3_C07_J",
+        "SW_R3_C08_K",
+        "SW_R3_C09_L",
+        "SW_R3_C10_Semicolon",
+        "SW_R3_C11_Quote",
+        "SW_R3_C12_Enter",
+        "SW_R3_C15_PgDn",
+        "SW_R4_C00_LShift",
+        "SW_R4_C02_Z",
+        "SW_R4_C03_X",
+        "SW_R4_C04_C",
+        "SW_R4_C05_V",
+        "SW_R4_C06_B",
+        "SW_R4_C07_N",
+        "SW_R4_C08_M",
+        "SW_R4_C09_Comma",
+        "SW_R4_C10_Period",
+        "SW_R4_C11_Slash",
+        "SW_R4_C12_RShift",
+        "SW_R4_C14_Up",
+        "SW_R4_C15_End",
+        "SW_R5_C00_LCtrl",
+        "SW_R5_C01_Win",
+        "SW_R5_C02_LAlt",
+        "SW_R5_C03_Space",
+        "SW_R5_C10_RAlt",
+        "SW_R5_C11_Fn",
+        "SW_R5_C12_RCtrl",
+        "SW_R5_C13_Left",
+        "SW_R5_C14_Down",
+        "SW_R5_C15_Right",
+        "ENC_EC11",
+        "ENC_Nut"
+      ]
+    },
+    {
+      "name": "04_卫星轴_Stabilizers",
+      "objs": [
+        "STAB_Backspace",
+        "STAB_Enter",
+        "STAB_LShift",
+        "STAB_Space",
+        "SCR_Stab_01_M2x4.5",
+        "SCR_Stab_02_M2x4.5",
+        "SCR_Stab_03_M2x4.5",
+        "SCR_Stab_04_M2x4.5",
+        "SCR_Stab_05_M2x4.5",
+        "SCR_Stab_06_M2x4.5",
+        "SCR_Stab_07_M2x4.5",
+        "SCR_Stab_08_M2x4.5",
+        "SCR_Stab_09_M2x4.5",
+        "SCR_Stab_10_M2x4.5",
+        "SCR_Stab_11_M2x4.5",
+        "SCR_Stab_12_M2x4.5",
+        "SCR_Stab_13_M2x4.5",
+        "SCR_Stab_14_M2x4.5",
+        "SCR_Stab_15_M2x4.5",
+        "SCR_Stab_16_M2x4.5"
+      ]
+    },
+    {
+      "name": "05_定位板_Plate",
+      "objs": [
+        "PLATE_Brass",
+        "FOAM_Plate",
+        "GASKET_Top_L1",
+        "GASKET_Top_L2",
+        "GASKET_Top_R1",
+        "GASKET_Top_R2",
+        "GASKET_Top_F1",
+        "GASKET_Top_F2",
+        "GASKET_Top_B1",
+        "GASKET_Top_B2",
+        "GASKET_Bot_L1",
+        "GASKET_Bot_L2",
+        "GASKET_Bot_R1",
+        "GASKET_Bot_R2",
+        "GASKET_Bot_F1",
+        "GASKET_Bot_F2",
+        "GASKET_Bot_B1",
+        "GASKET_Bot_B2"
+      ]
+    },
+    {
+      "name": "06_电路板_PCB",
+      "objs": [
+        "PCB_Main",
+        "PCB_Traces",
+        "U1_MCU",
+        "Y1_Crystal",
+        "U2_PMIC",
+        "L1_Inductor",
+        "U3_ESD",
+        "J1_Batt_Header",
+        "J2_FPC_Conn",
+        "J3_OLED_Conn",
+        "PCB_Passives",
+        "PCB_HS_R0_C00_Esc",
+        "PCB_LED_R0_C00_Esc",
+        "PCB_HS_R0_C01_F1",
+        "PCB_LED_R0_C01_F1",
+        "PCB_HS_R0_C02_F2",
+        "PCB_LED_R0_C02_F2",
+        "PCB_HS_R0_C03_F3",
+        "PCB_LED_R0_C03_F3",
+        "PCB_HS_R0_C04_F4",
+        "PCB_LED_R0_C04_F4",
+        "PCB_HS_R0_C05_F5",
+        "PCB_LED_R0_C05_F5",
+        "PCB_HS_R0_C06_F6",
+        "PCB_LED_R0_C06_F6",
+        "PCB_HS_R0_C07_F7",
+        "PCB_LED_R0_C07_F7",
+        "PCB_HS_R0_C08_F8",
+        "PCB_LED_R0_C08_F8",
+        "PCB_HS_R0_C09_F9",
+        "PCB_LED_R0_C09_F9",
+        "PCB_HS_R0_C10_F10",
+        "PCB_LED_R0_C10_F10",
+        "PCB_HS_R0_C11_F11",
+        "PCB_LED_R0_C11_F11",
+        "PCB_HS_R0_C12_F12",
+        "PCB_LED_R0_C12_F12",
+        "PCB_HS_R1_C00_Grave",
+        "PCB_LED_R1_C00_Grave",
+        "PCB_HS_R1_C01_1",
+        "PCB_LED_R1_C01_1",
+        "PCB_HS_R1_C02_2",
+        "PCB_LED_R1_C02_2",
+        "PCB_HS_R1_C03_3",
+        "PCB_LED_R1_C03_3",
+        "PCB_HS_R1_C04_4",
+        "PCB_LED_R1_C04_4",
+        "PCB_HS_R1_C05_5",
+        "PCB_LED_R1_C05_5",
+        "PCB_HS_R1_C06_6",
+        "PCB_LED_R1_C06_6",
+        "PCB_HS_R1_C07_7",
+        "PCB_LED_R1_C07_7",
+        "PCB_HS_R1_C08_8",
+        "PCB_LED_R1_C08_8",
+        "PCB_HS_R1_C09_9",
+        "PCB_LED_R1_C09_9",
+        "PCB_HS_R1_C10_0",
+        "PCB_LED_R1_C10_0",
+        "PCB_HS_R1_C11_Minus",
+        "PCB_LED_R1_C11_Minus",
+        "PCB_HS_R1_C12_Equal",
+        "PCB_LED_R1_C12_Equal",
+        "PCB_HS_R1_C13_Backspace",
+        "PCB_LED_R1_C13_Backspace",
+        "PCB_HS_R1_C15_Del",
+        "PCB_LED_R1_C15_Del",
+        "PCB_HS_R2_C00_Tab",
+        "PCB_LED_R2_C00_Tab",
+        "PCB_HS_R2_C01_Q",
+        "PCB_LED_R2_C01_Q",
+        "PCB_HS_R2_C02_W",
+        "PCB_LED_R2_C02_W",
+        "PCB_HS_R2_C03_E",
+        "PCB_LED_R2_C03_E",
+        "PCB_HS_R2_C04_R",
+        "PCB_LED_R2_C04_R",
+        "PCB_HS_R2_C05_T",
+        "PCB_LED_R2_C05_T",
+        "PCB_HS_R2_C06_Y",
+        "PCB_LED_R2_C06_Y",
+        "PCB_HS_R2_C07_U",
+        "PCB_LED_R2_C07_U",
+        "PCB_HS_R2_C08_I",
+        "PCB_LED_R2_C08_I",
+        "PCB_HS_R2_C09_O",
+        "PCB_LED_R2_C09_O",
+        "PCB_HS_R2_C10_P",
+        "PCB_LED_R2_C10_P",
+        "PCB_HS_R2_C11_LBracket",
+        "PCB_LED_R2_C11_LBracket",
+        "PCB_HS_R2_C12_RBracket",
+        "PCB_LED_R2_C12_RBracket",
+        "PCB_HS_R2_C13_Backslash",
+        "PCB_LED_R2_C13_Backslash",
+        "PCB_HS_R2_C15_PgUp",
+        "PCB_LED_R2_C15_PgUp",
+        "PCB_HS_R3_C00_Caps",
+        "PCB_LED_R3_C00_Caps",
+        "PCB_HS_R3_C01_A",
+        "PCB_LED_R3_C01_A",
+        "PCB_HS_R3_C02_S",
+        "PCB_LED_R3_C02_S",
+        "PCB_HS_R3_C03_D",
+        "PCB_LED_R3_C03_D",
+        "PCB_HS_R3_C04_F",
+        "PCB_LED_R3_C04_F",
+        "PCB_HS_R3_C05_G",
+        "PCB_LED_R3_C05_G",
+        "PCB_HS_R3_C06_H",
+        "PCB_LED_R3_C06_H",
+        "PCB_HS_R3_C07_J",
+        "PCB_LED_R3_C07_J",
+        "PCB_HS_R3_C08_K",
+        "PCB_LED_R3_C08_K",
+        "PCB_HS_R3_C09_L",
+        "PCB_LED_R3_C09_L",
+        "PCB_HS_R3_C10_Semicolon",
+        "PCB_LED_R3_C10_Semicolon",
+        "PCB_HS_R3_C11_Quote",
+        "PCB_LED_R3_C11_Quote",
+        "PCB_HS_R3_C12_Enter",
+        "PCB_LED_R3_C12_Enter",
+        "PCB_HS_R3_C15_PgDn",
+        "PCB_LED_R3_C15_PgDn",
+        "PCB_HS_R4_C00_LShift",
+        "PCB_LED_R4_C00_LShift",
+        "PCB_HS_R4_C02_Z",
+        "PCB_LED_R4_C02_Z",
+        "PCB_HS_R4_C03_X",
+        "PCB_LED_R4_C03_X",
+        "PCB_HS_R4_C04_C",
+        "PCB_LED_R4_C04_C",
+        "PCB_HS_R4_C05_V",
+        "PCB_LED_R4_C05_V",
+        "PCB_HS_R4_C06_B",
+        "PCB_LED_R4_C06_B",
+        "PCB_HS_R4_C07_N",
+        "PCB_LED_R4_C07_N",
+        "PCB_HS_R4_C08_M",
+        "PCB_LED_R4_C08_M",
+        "PCB_HS_R4_C09_Comma",
+        "PCB_LED_R4_C09_Comma",
+        "PCB_HS_R4_C10_Period",
+        "PCB_LED_R4_C10_Period",
+        "PCB_HS_R4_C11_Slash",
+        "PCB_LED_R4_C11_Slash",
+        "PCB_HS_R4_C12_RShift",
+        "PCB_LED_R4_C12_RShift",
+        "PCB_HS_R4_C14_Up",
+        "PCB_LED_R4_C14_Up",
+        "PCB_HS_R4_C15_End",
+        "PCB_LED_R4_C15_End",
+        "PCB_HS_R5_C00_LCtrl",
+        "PCB_LED_R5_C00_LCtrl",
+        "PCB_HS_R5_C01_Win",
+        "PCB_LED_R5_C01_Win",
+        "PCB_HS_R5_C02_LAlt",
+        "PCB_LED_R5_C02_LAlt",
+        "PCB_HS_R5_C03_Space",
+        "PCB_LED_R5_C03_Space",
+        "PCB_HS_R5_C10_RAlt",
+        "PCB_LED_R5_C10_RAlt",
+        "PCB_HS_R5_C11_Fn",
+        "PCB_LED_R5_C11_Fn",
+        "PCB_HS_R5_C12_RCtrl",
+        "PCB_LED_R5_C12_RCtrl",
+        "PCB_HS_R5_C13_Left",
+        "PCB_LED_R5_C13_Left",
+        "PCB_HS_R5_C14_Down",
+        "PCB_LED_R5_C14_Down",
+        "PCB_HS_R5_C15_Right",
+        "PCB_LED_R5_C15_Right"
+      ]
+    },
+    {
+      "name": "07_线束_Cables",
+      "objs": [
+        "WIRE_Batt_Pos",
+        "WIRE_Batt_Neg",
+        "CABLE_FPC_USBC",
+        "CABLE_OLED_Flex"
+      ]
+    },
+    {
+      "name": "08_电源_Power",
+      "objs": [
+        "BATT_Pack",
+        "CONN_Batt_Plug",
+        "FOAM_Bottom",
+        "DB_USBC",
+        "DB_USBC_Receptacle",
+        "DB_J4_FPC",
+        "OLED_Module",
+        "OLED_Pixels",
+        "SCR_DB_01_M2x4",
+        "SCR_DB_02_M2x4"
+      ]
+    },
+    {
+      "name": "09_流线_FlowLines",
+      "objs": [
+        "FLOW_Signal_Key_PCB_USBC",
+        "FLOW_Power_Battery_PCB_LED"
+      ]
+    }
+  ],
+  "kinds": {
+    "CASE_Top": {
+      "group": "外壳",
+      "cn": "上盖",
+      "en": "Top case",
+      "material": "6063 铝合金，CNC 加工，拉丝后阳极氧化（模型为枪灰色）",
+      "spec": "321 × 142.5 × 9 mm；上框厚 4.3 mm，下部止口壁厚 2.1 mm；8 个 M2.5 沉头孔（Ø5.0 × 2.8）",
+      "role": "围住键帽四周并遮住定位板边缘；与下壳夹紧定位板耳片上的垫条；承载 OLED 视窗和编码器轴套孔",
+      "mates": "下壳外圈止口（2.1 mm 宽）；8 颗 M2.5×12 螺丝；OLED 模块嵌在右上凹槽；编码器轴套穿 Ø7.5 孔",
+      "notes": "开口比键帽区每边大 1 mm。拆装时先卸螺丝再整体上提，不要斜撬。",
+      "std": "设计选择：外露螺丝 + 上下壳夹持的 Gasket 结构；也有隐藏螺丝或一体壳的做法"
+    },
+    "CASE_Bottom": {
+      "group": "外壳",
+      "cn": "下壳",
+      "en": "Bottom case",
+      "material": "6063 铝合金，CNC 加工，拉丝后阳极氧化",
+      "spec": "321 × 142.5 × 25.6 mm（楔形，底面水平）；内腔 309.2 × 130.9 mm；底板厚 6 mm（前沿）到 17 mm（后沿）；电池仓 112.6 × 62.6 × 3.9 mm；配重槽 200.4 × 60.4 × 3 mm；右侧 USB-C 口 9.4 × 3.4 mm",
+      "role": "承载全部内部零件；提供垫条下台阶、电池仓、配重槽和 USB-C 口",
+      "mates": "上盖止口；8 条下垫条（台阶面）；配重 4 颗 M3×6；USB-C 子板 2 颗 M2×4；上盖螺丝的 8 个螺纹孔",
+      "notes": "底板是楔形，内部零件沿 5° 斜面装配。电池仓底与配重顶面之间留有约 2–7.5 mm 实体。",
+      "std": "设计选择"
+    },
+    "CASE_Weight": {
+      "group": "外壳",
+      "cn": "配重",
+      "en": "Weight",
+      "material": "镜面不锈钢",
+      "spec": "200 × 60 × 3 mm；4 个 M3 螺纹孔",
+      "role": "降低重心，抑制壳体共振",
+      "mates": "嵌入下壳底面槽，4 颗 M3×6 从内侧锁入",
+      "notes": "镜面容易刮花，拆机时垫软布。常见材料还有黄铜、钨钢。",
+      "std": "设计选择"
+    },
+    "FOOT_Rubber": {
+      "group": "外壳",
+      "cn": "橡胶脚垫",
+      "en": "Rubber foot",
+      "material": "橡胶",
+      "spec": "28 × 10 × 1 mm",
+      "role": "防滑、隔振",
+      "mates": "背胶粘贴在下壳底面四角",
+      "notes": "老化后变硬打滑，可整条更换。",
+      "std": "设计选择"
+    },
+    "SCR_TopCase": {
+      "group": "外壳",
+      "cn": "上盖螺丝",
+      "en": "Top case screw",
+      "material": "不锈钢",
+      "spec": "M2.5 × 12 内六角圆柱头（ISO 4762），头 Ø4.5 × 2.5",
+      "role": "把上盖锁紧在下壳上，同时压紧垫条",
+      "mates": "上盖沉头孔 → 下壳台阶螺纹孔",
+      "notes": "扭矩不宜过大，铝件螺纹容易滑牙。",
+      "std": "标准件"
+    },
+    "SCR_Weight": {
+      "group": "外壳",
+      "cn": "配重螺丝",
+      "en": "Weight screw",
+      "material": "不锈钢",
+      "spec": "M3 × 6 内六角圆柱头，头 Ø5.5 × 3",
+      "role": "把配重锁在下壳底面",
+      "mates": "下壳内侧 Ø7 沉孔 → Ø3.4 通孔 → 配重螺纹孔",
+      "notes": "长度不能超过配重厚度，否则会顶出底面。",
+      "std": "标准件"
+    },
+    "KEY": {
+      "group": "键帽",
+      "cn": "键帽",
+      "en": "Keycap",
+      "material": "PBT（模型为哑光炭灰 / 黑，Esc 与 Enter 为橙色）",
+      "spec": "1u = 19.05 mm；1u 键底面 18.05 × 18.05 mm；十字轴套孔 1.3 × 4.1 mm；R1–R4 四种高度与倾角；2u 以上带卫星轴套",
+      "role": "手指的接触面，决定手感与声音",
+      "mates": "轴体十字轴心（单边间隙 0.05 mm）；宽键两端套在卫星轴轴心上",
+      "notes": "PBT 耐磨不易打油，ABS 触感细腻但容易打油。常见高度有 Cherry、OEM、XDA、DSA。拔键帽用钢丝拔，垂直向上，斜拽可能把轴心拔断。",
+      "std": "键距与十字孔是标准；材质、配色、高度是设计选择"
+    },
+    "KNOB_Walnut": {
+      "group": "键帽",
+      "cn": "旋钮",
+      "en": "Knob",
+      "material": "胡桃木，60 齿滚花，顶部黄铜指示条",
+      "spec": "Ø22 × 15 mm；轴孔 Ø6.2 mm，深约 11.7 mm",
+      "role": "旋转输入（音量、亮度、翻页等）",
+      "mates": "EC11 编码器的 Ø6 D 形轴；侧面 M3 顶丝锁紧",
+      "notes": "木质旋钮怕潮怕摔，可换成铝或黄铜。",
+      "std": "设计选择"
+    },
+    "SCR_KnobSet": {
+      "group": "键帽",
+      "cn": "旋钮顶丝",
+      "en": "Knob set screw",
+      "material": "不锈钢",
+      "spec": "M3 × 3 内六角紧定螺钉",
+      "role": "把旋钮锁在编码器轴上",
+      "mates": "旋钮侧面 Ø3.2 径向孔",
+      "notes": "先对准 D 形平面再拧。",
+      "std": "标准件"
+    },
+    "SW": {
+      "group": "轴体",
+      "cn": "MX 轴体",
+      "en": "MX switch",
+      "material": "下盖尼龙（黑）、上盖 PC（烟色半透明）、轴心 POM、弹簧钢、触片镀金",
+      "spec": "上盖 14 × 14 mm，底盖 13.6 × 13.6 mm，板下伸 5.0 mm；总行程 4.0 mm（模型为未按下状态）；5 脚 PCB 固定；引脚位置 (−3.81, 2.54) 与 (2.54, 5.08)；LED 槽在前侧",
+      "role": "把按键行程转成电信号：按下时动触片与静触片接触，导通矩阵的一个交点",
+      "mates": "定位板 14 × 14 方孔（单边间隙 0.2）；PCB 中心孔 Ø4.0、两个 Ø1.5 引脚孔、两个 Ø1.7 定位孔；键帽轴套",
+      "notes": "常见线性（红 / 黑）、段落（茶）、有声段落（青）；触发压力常见 45–60 gf；寿命标称常见 5000 万–8000 万次。热插拔轴体的引脚较短、末端圆润，适配轴座。往轴座插轴时对准孔位，插反会顶弯引脚。",
+      "std": "标准件（MX 兼容）"
+    },
+    "ENC_EC11": {
+      "group": "轴体",
+      "cn": "编码器",
+      "en": "Rotary encoder",
+      "material": "金属外壳，塑料底座",
+      "spec": "EC11：12 × 12 × 5.5 mm；M7 轴套；D 形轴 Ø6 × 12 mm；5 个引脚（3 个编码 + 2 个按压开关）；常见 24 档 / 圈",
+      "role": "把旋钮的旋转和按压转成电信号",
+      "mates": "PCB 5 个引脚孔；上盖 Ø7.5 孔；M7 螺母；旋钮",
+      "notes": "引脚间距 2.5 mm，焊接或插接。",
+      "std": "标准件"
+    },
+    "ENC_Nut": {
+      "group": "轴体",
+      "cn": "编码器螺母",
+      "en": "Encoder nut",
+      "material": "不锈钢",
+      "spec": "M7 六角螺母，对边 10 mm，厚 1.5 mm",
+      "role": "把编码器锁在上盖上",
+      "mates": "编码器轴套；上盖顶面",
+      "notes": "拧紧时别让编码器跟着转。",
+      "std": "标准件"
+    },
+    "STAB": {
+      "group": "卫星轴",
+      "cn": "卫星轴",
+      "en": "Stabilizer",
+      "material": "尼龙壳体、POM 轴心、Ø1.6 mm 镀金钢丝",
+      "spec": "壳体 6.4 × 12.6 mm；2u / 2.25u 中心距 23.8 mm，6.25u 中心距 101.6 mm；PCB 固定，每侧 2 颗 M2",
+      "role": "支撑宽键两端，让按键保持水平不晃动",
+      "mates": "定位板 7 × 14 孔；键帽两侧轴套；PCB 4 个 Ø2.2 孔",
+      "notes": "钢丝越长越容易有杂音。常见调校手段是加润滑脂和垫片。",
+      "std": "中心距是标准；固定方式（PCB 固定 / 定位板固定）是设计选择"
+    },
+    "SCR_Stab": {
+      "group": "卫星轴",
+      "cn": "卫星轴螺丝",
+      "en": "Stabilizer screw",
+      "material": "不锈钢",
+      "spec": "M2 × 4.5 盘头，16 颗",
+      "role": "把卫星轴锁在 PCB 上",
+      "mates": "PCB 背面 Ø2.2 孔 → 卫星轴螺柱",
+      "notes": "先用手拧到位，再轻轻收紧。",
+      "std": "标准件"
+    },
+    "PLATE_Brass": {
+      "group": "定位板",
+      "cn": "定位板",
+      "en": "Switch plate",
+      "material": "黄铜",
+      "spec": "316 × 135.3 × 1.5 mm；81 个 14 × 14 轴孔、1 个编码器孔、8 个卫星轴孔、1 个 OLED 排线槽；8 个耳片",
+      "role": "固定轴体并承受按键反作用力，是手感软硬的主要来源之一",
+      "mates": "上下各 8 条垫条；板棉贴在下面",
+      "notes": "常见材料有黄铜（沉、声音脆）、PC（软、有弹性）、铝、FR4、POM。厚度 1.5 mm 最常见。",
+      "std": "厚度与孔位是标准；材料是设计选择"
+    },
+    "FOAM_Plate": {
+      "group": "定位板",
+      "cn": "板棉",
+      "en": "Plate foam",
+      "material": "Poron 泡棉",
+      "spec": "306.8 × 124.3 × 2.95 mm；开有轴孔、卫星轴孔和元件避让窗",
+      "role": "填充定位板与 PCB 之间的空腔，吸收空腔音",
+      "mates": "贴在 PCB 顶面，上面是定位板",
+      "notes": "常见材质有 Poron、PE、IXPE，厚度 3–3.5 mm。",
+      "std": "设计选择"
+    },
+    "GASKET": {
+      "group": "定位板",
+      "cn": "硅胶垫条",
+      "en": "Gasket strip",
+      "material": "硅胶",
+      "spec": "30 × 3.6 × 1.2 mm；上 8 条、下 8 条",
+      "role": "让定位板悬浮在上下壳之间，隔绝壳体振动",
+      "mates": "贴在定位板耳片的上下两面，分别顶住上盖内台阶和下壳台阶",
+      "notes": "压得太紧会失去悬浮感。常见材质还有 Poron。",
+      "std": "设计选择"
+    },
+    "PCB_Main": {
+      "group": "电路板",
+      "cn": "电路板",
+      "en": "PCB",
+      "material": "FR4，黑色阻焊，沉金焊盘",
+      "spec": "306.8 × 124.3 × 1.6 mm；81 组轴体孔位",
+      "role": "承载轴座、灯珠和主控，连接所有电子件",
+      "mates": "81 个轴座（背面）、81 颗灯珠（正面）、3 个接插件",
+      "notes": "1.6 mm 是标准板厚。热插拔板和焊接板的区别在于轴座。本模型没有画每键二极管、丝印和芯片丝印。",
+      "std": "板厚与孔位是标准"
+    },
+    "PCB_Traces": {
+      "group": "电路板",
+      "cn": "走线",
+      "en": "Traces",
+      "material": "紫铜，约 1 oz（0.035 mm）",
+      "spec": "模型画出了信号主干（P 键 → 主控 → USB-C）和供电主干（电池座 → 电源管理 → 灯珠）",
+      "role": "按键矩阵的行列线、电源线和信号线",
+      "mates": "PCB 顶面",
+      "notes": "实际电路板上每个键都有一行一列两条线，模型只画了主干。",
+      "std": "设计选择（示意）"
+    },
+    "PCB_HS": {
+      "group": "电路板",
+      "cn": "热插拔轴座",
+      "en": "Hot-swap socket",
+      "material": "尼龙壳体，镀金弹片",
+      "spec": "13.6 × 5.0 × 1.8 mm；81 个",
+      "role": "夹住轴体引脚，换轴不用焊接",
+      "mates": "PCB 背面；轴体两个引脚",
+      "notes": "常见为凯华规格。插轴前对准孔位。",
+      "std": "标准件"
+    },
+    "PCB_LED": {
+      "group": "电路板",
+      "cn": "灯珠",
+      "en": "LED",
+      "material": "白色封装，黄色发光面",
+      "spec": "3528 封装，3.5 × 2.8 × 0.8 mm；81 颗",
+      "role": "键位背光",
+      "mates": "PCB 正面，位于轴体前侧 LED 槽正下方",
+      "notes": "常见 3528 或 2835。模型没有做导光柱。",
+      "std": "标准件"
+    },
+    "U1_MCU": {
+      "group": "电路板",
+      "cn": "主控",
+      "en": "MCU",
+      "material": "环氧封装，镀锡引脚",
+      "spec": "QFP-48，7 × 7 × 1.4 mm",
+      "role": "扫描按键矩阵、读取编码器、驱动灯珠和 OLED、通过 USB-C 与电脑通信",
+      "mates": "PCB 正面 F 区与数字行之间；晶振；USB-C 子板",
+      "notes": "常见为带 USB 2.0 全速的 32 位 MCU。",
+      "std": "标准件"
+    },
+    "Y1_Crystal": {
+      "group": "电路板",
+      "cn": "晶振",
+      "en": "Crystal",
+      "material": "金属封装",
+      "spec": "3.2 × 2.5 × 0.8 mm，常见 8 MHz",
+      "role": "给主控提供时钟",
+      "mates": "主控旁",
+      "notes": "频率要和主控的 USB 时钟要求匹配。",
+      "std": "标准件"
+    },
+    "U2_PMIC": {
+      "group": "电路板",
+      "cn": "电源管理",
+      "en": "Power management IC",
+      "material": "环氧封装",
+      "spec": "QFN，5 × 5 × 0.9 mm",
+      "role": "锂电池充电、电源路径管理、5 V / 3.3 V 转换",
+      "mates": "电池座；电感；USB-C 的 5 V",
+      "notes": "常见方案是 TP4056 充电 + DW01A / 8205A 保护。保护部分在本模型里画在电池保护板上。",
+      "std": "标准件"
+    },
+    "L1_Inductor": {
+      "group": "电路板",
+      "cn": "电感",
+      "en": "Inductor",
+      "material": "屏蔽磁芯",
+      "spec": "4 × 4 × 2 mm",
+      "role": "灯珠驱动电路的储能元件",
+      "mates": "电源管理芯片旁",
+      "notes": "电感量按驱动电流选。",
+      "std": "标准件"
+    },
+    "U3_ESD": {
+      "group": "电路板",
+      "cn": "静电保护",
+      "en": "ESD protection",
+      "material": "环氧封装",
+      "spec": "SOT-23-6，3 × 1.6 × 1.1 mm",
+      "role": "保护 USB 数据线免受静电击穿",
+      "mates": "USB-C 子板的数据线",
+      "notes": "常见 USBLC6 系列。",
+      "std": "标准件"
+    },
+    "J1_Batt_Header": {
+      "group": "电路板",
+      "cn": "电池座",
+      "en": "Battery header",
+      "material": "塑料",
+      "spec": "2P，4.6 × 6 × 1.6 mm",
+      "role": "接电池插头",
+      "mates": "PCB 背面右侧；电池插头",
+      "notes": "常见 JST-PH 2.0 mm 或 MX1.25。",
+      "std": "标准件"
+    },
+    "J2_FPC_Conn": {
+      "group": "电路板",
+      "cn": "FPC 座（主板侧）",
+      "en": "FPC connector",
+      "material": "塑料，镀金触点",
+      "spec": "10 × 4 × 1.2 mm",
+      "role": "接 USB-C 子板的排线",
+      "mates": "PCB 背面右前角；FPC 排线",
+      "notes": "排线插入后要压紧锁扣。",
+      "std": "标准件"
+    },
+    "J3_OLED_Conn": {
+      "group": "电路板",
+      "cn": "OLED 座",
+      "en": "OLED connector",
+      "material": "塑料，镀金触点",
+      "spec": "12 × 4 × 1.2 mm",
+      "role": "接 OLED 排线",
+      "mates": "PCB 正面 F 区与数字行之间；OLED 排线",
+      "notes": "常见 1.0 mm 或 0.5 mm 间距。",
+      "std": "标准件"
+    },
+    "PCB_Passives": {
+      "group": "电路板",
+      "cn": "阻容元件",
+      "en": "Passives",
+      "material": "MLCC（棕黄）、电阻（黑）",
+      "spec": "0603 封装，8 颗",
+      "role": "去耦、限流、上拉",
+      "mates": "主控和接插件周围",
+      "notes": "模型只放了几颗示意。",
+      "std": "标准件"
+    },
+    "CABLE_FPC_USBC": {
+      "group": "线束",
+      "cn": "USB-C 排线",
+      "en": "USB-C FPC",
+      "material": "聚酰亚胺柔性电路板",
+      "spec": "8 mm 宽 × 0.15 mm 厚",
+      "role": "把 USB 的 D+ / D−、5 V、GND 从主板引到侧面的 USB-C 口",
+      "mates": "主板 J2 → 子板 J4",
+      "notes": "弯折处不要反复折。",
+      "std": "设计选择"
+    },
+    "CABLE_OLED_Flex": {
+      "group": "线束",
+      "cn": "OLED 排线",
+      "en": "OLED flex",
+      "material": "聚酰亚胺柔性电路板",
+      "spec": "8 mm 宽 × 0.15 mm 厚",
+      "role": "给 OLED 供电并传 I2C 信号",
+      "mates": "OLED 模块前缘 → 上盖排线槽 → 定位板槽 → 板棉槽 → 主板 J3",
+      "notes": "拆上盖时排线会跟着起来，注意别扯断。",
+      "std": "设计选择"
+    },
+    "WIRE_Batt": {
+      "group": "线束",
+      "cn": "电池电源线",
+      "en": "Battery wire",
+      "material": "硅胶绝缘，镀锡铜",
+      "spec": "Ø1.2 mm，红正黑负",
+      "role": "电池充放电",
+      "mates": "保护板焊盘 → 底棉线槽 → 电池插头",
+      "notes": "红正黑负不能接反。",
+      "std": "设计选择"
+    },
+    "BATT_Pack": {
+      "group": "电源",
+      "cn": "电池",
+      "en": "Battery",
+      "material": "锂聚合物软包，蓝色收缩膜，带保护板",
+      "spec": "电芯 100 × 60 × 3.6 mm，3.7 V；带保护板后长 106 mm",
+      "role": "无线供电",
+      "mates": "下壳电池仓；保护板；电池插头",
+      "notes": "保护板必须带过充、过放、过流保护。容量按体积估算约 1500–1800 mAh，仅供参考。",
+      "std": "设计选择"
+    },
+    "CONN_Batt_Plug": {
+      "group": "电源",
+      "cn": "电池插头",
+      "en": "Battery plug",
+      "material": "塑料",
+      "spec": "2P，4.6 × 6 × 2.4 mm",
+      "role": "把电池接到主板",
+      "mates": "主板电池座 J1",
+      "notes": "拆机第一步先拔电池插头。",
+      "std": "标准件"
+    },
+    "FOAM_Bottom": {
+      "group": "电源",
+      "cn": "底棉",
+      "en": "Case foam",
+      "material": "Poron 泡棉",
+      "spec": "306.8 × 124.3 × 2.5 mm；带电池线槽和子板避让缺口",
+      "role": "填充 PCB 与下壳之间的空腔",
+      "mates": "贴在 PCB 背面与下壳底板之间",
+      "notes": "常见厚度 2–3 mm。",
+      "std": "设计选择"
+    },
+    "DB_USBC": {
+      "group": "电源",
+      "cn": "USB-C 子板",
+      "en": "USB-C daughterboard",
+      "material": "FR4，蓝色阻焊",
+      "spec": "22.2 × 16 × 1.2 mm",
+      "role": "把 USB-C 母座从主板引到壳体侧面",
+      "mates": "2 颗 M2×4 锁在下壳；FPC 排线连回主板",
+      "notes": "子板方式的好处是母座坏了可以单独换。",
+      "std": "设计选择"
+    },
+    "DB_USBC_Receptacle": {
+      "group": "电源",
+      "cn": "USB-C 母座",
+      "en": "USB-C receptacle",
+      "material": "不锈钢壳，塑料舌片",
+      "spec": "9.0 × 7.6 × 3.2 mm",
+      "role": "有线连接和充电接口",
+      "mates": "子板；下壳右侧开口",
+      "notes": "常见 16P 或 24P。",
+      "std": "标准件"
+    },
+    "DB_J4_FPC": {
+      "group": "电源",
+      "cn": "FPC 座（子板侧）",
+      "en": "FPC connector",
+      "material": "塑料，镀金触点",
+      "spec": "10 × 4 × 1.2 mm",
+      "role": "接主板过来的排线",
+      "mates": "子板；FPC 排线",
+      "notes": "与主板 J2 同规格。",
+      "std": "标准件"
+    },
+    "OLED_Module": {
+      "group": "电源",
+      "cn": "OLED 显示屏",
+      "en": "OLED display",
+      "material": "玻璃面板，蓝色 PCB",
+      "spec": "0.91 英寸 128 × 32，模块 30 × 11.5 × 2.1 mm；常见驱动 SSD1306，I2C 接口",
+      "role": "显示层号、电量、状态",
+      "mates": "上盖凹槽与视窗；排线到主板 J3",
+      "notes": "常见 4 针（VCC / GND / SCL / SDA）。",
+      "std": "标准件"
+    },
+    "OLED_Pixels": {
+      "group": "电源",
+      "cn": "OLED 显示内容",
+      "en": "OLED pixels",
+      "material": "发光文字（示意）",
+      "spec": "显示 L1 85%",
+      "role": "仅表示屏幕在显示什么，不是实体零件",
+      "mates": "OLED 玻璃表面",
+      "notes": "模型里的屏幕内容是静态的。",
+      "std": "教学辅助"
+    },
+    "SCR_DB": {
+      "group": "电源",
+      "cn": "子板螺丝",
+      "en": "Daughterboard screw",
+      "material": "不锈钢",
+      "spec": "M2 × 4 盘头，2 颗",
+      "role": "把 USB-C 子板锁在下壳上",
+      "mates": "子板 → 下壳底孔",
+      "notes": "扭矩小一点，塑料件容易开裂。",
+      "std": "标准件"
+    },
+    "FLOW_Signal": {
+      "group": "教学辅助",
+      "cn": "信号流线",
+      "en": "Signal flow line",
+      "material": "发光曲线（示意）",
+      "spec": "按键 → 轴体 → PCB 走线 → 主控 → FPC → USB-C",
+      "role": "标出按键信号的去向",
+      "mates": "不是实体零件",
+      "notes": "蓝色。进度由节点组 NG_FlowControl 的 Progress 控制。",
+      "std": "教学辅助"
+    },
+    "FLOW_Power": {
+      "group": "教学辅助",
+      "cn": "供电流线",
+      "en": "Power flow line",
+      "material": "发光曲线（示意）",
+      "spec": "电池 → 电源线 → 电池座 → 电源管理 → 灯珠 → 键帽",
+      "role": "标出电的去向",
+      "mates": "不是实体零件",
+      "notes": "橙色。电池到电池座这一段在电路板下方，流线画在剖切面上。",
+      "std": "教学辅助"
+    },
+    "BACKDROP": {
+      "group": "教学辅助",
+      "cn": "背景",
+      "en": "Backdrop",
+      "material": "浅灰渐变地面",
+      "spec": "18 × 18 m",
+      "role": "无缝背景，承接投影",
+      "mates": "不是产品的一部分",
+      "notes": "中心亮、边缘暗，左上留出文案空间。",
+      "std": "场景"
+    }
+  }
+}
